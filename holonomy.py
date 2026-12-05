@@ -70,6 +70,13 @@ def run_holonomy(model, tok, a, log=print, tag="model"):
 
     # ---- 2. words and readout vectors
     ids, words = pick_words(tok, a.words)
+    # make sure every single-token word of the pre-registered lexicon is present
+    from mq.lexicon import CATEGORIES, single_token_ids
+    have = set(words)
+    lex = sorted({w for ws in CATEGORIES.values() for w in ws} - have)
+    for w, i in single_token_ids(tok, lex).items():
+        ids.append(i)
+        words.append(w)
     U = readout_vectors(model, ids)
     N = len(words)
     log(f"[2] {N} words, d={d}, L={L}, tied embeddings={is_tied(model)}")
@@ -109,6 +116,27 @@ def run_holonomy(model, tok, a, log=print, tag="model"):
                               "mirror_gain_words_better": float(np.mean(cw > cso))}
     log(f"[4] edges {json.dumps(edges, indent=None)}")
     log(f"[5] H: Wilson tr(H)/k = {geo.wilson(H):.4f}, det = {np.linalg.det(H):+.3f}")
+
+    # ---- per-word table (for operations.py)
+    import csv
+    is_train = np.zeros(N, bool)
+    is_train[train] = True
+    Un = {b: geo.unit_rows(Y[b]) for b in "SWM"}
+    warp = {}
+    for (x, y), R in zip([("S", "W"), ("W", "M"), ("M", "S")], maps):
+        warp[x + y] = 1 - np.sum(geo.unit_rows(Y[x] @ R) * Un[y], 1)  # change beyond one shared rotation
+    e_top = geo.plane_energy(Y["S"], geo.rotation_planes(H), a.planes)
+    turn_all = geo.lap_turn(Y["S"], H)
+    drift = 1 - np.sum(Un["S"] * Un["M"], 1)  # raw first->last band change, no fitting
+    unorm = U.norm(dim=1).numpy()
+    with open(os.path.join(a.out, "words.csv"), "w", newline="", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(["word", "token_id", "u_norm", "lap_turn", "top_plane_energy",
+                     "warp_SW", "warp_WM", "warp_MS", "drift_SM", "train"])
+        for i in range(N):
+            wr.writerow([words[i], ids[i], f"{unorm[i]:.5f}", f"{turn_all[i]:.6f}", f"{e_top[i]:.6f}",
+                         f"{warp['SW'][i]:.6f}", f"{warp['WM'][i]:.6f}", f"{warp['MS'][i]:.6f}",
+                         f"{drift[i]:.6f}", int(is_train[i])])
     log(f"    top angles per lap (rad): {np.round(th[::2][:8], 4).tolist()}")
 
     # ---- 7. controls

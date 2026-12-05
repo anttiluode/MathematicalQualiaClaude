@@ -1,6 +1,56 @@
 # MathematicalQualiaClaude
 
-**Does a frozen language model already contain a spiral, waiting for the loop to be closed?**
+## Things stay put. Operations warp.
+
+Inside the workspace band of Qwen3-1.7B (the middle layers where, per Gurnee et al., the J-lens reads what the model could say), we measured how each word's J-lens direction changes from the early workspace (layers 10–12) to the middle (17–19) to the late workspace (24–26). After removing the one rotation that best explains every word's change, a small residual turn is left. It is not spread evenly:
+
+| stays put (things) | warps with depth (operations) |
+|---|---|
+| bird, earth, device, king, butter, color, story, lights, company, customer | how, why, what, can, understand, calculate, decide, considering, apparently, according, trust |
+
+The planes that carry the turn repeat across two independent halves of the vocabulary (overlap 0.47; chance 0.06).
+
+**Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
+
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status: preliminary observation. The test below decides it.**
+
+### The test (fixed before the run)
+
+The first word lists came out of the data. The plain explanations are grammar (function words vs nouns), frequency and unembedding size. `operations.py` tests fixed word categories ([`mq/lexicon.py`](mq/lexicon.py)) in contrasts that hold those explanations equal:
+
+| contrast | held equal |
+|---|---|
+| **mental verbs** (think, decide, calculate, believe, infer…) vs **physical verbs** (run, throw, cut, swim, cook…) | both verbs. **PRIMARY** |
+| mental nouns (idea, belief, proof, decision…) vs concrete nouns (bird, stone, bread…) | both nouns |
+| mental nouns vs abstract non-mental nouns (money, law, war, economy…) | both abstract |
+| question/logic words (how, why, because, therefore…) vs plain function words (the, with, into, very…) | all function words |
+| modals (can, should, might…) vs plain function words | all function words |
+
+Each contrast is measured four ways: rank AUC; a permutation test; a difference after regressing out log token id (a frequency proxy) and log unembedding norm, with a bootstrap 95% CI; and matched pairs on token id. A planted-data test confirms the adjustment catches a pure frequency effect that fools the raw AUC (`tests/test_operations.py`). Primary measure: lap turn. Holm correction over the five contrasts.
+
+**Predictions:**
+* **P1 (primary).** Mental verbs turn more than physical verbs: AUC > 0.5 with Holm p < 0.05, and the adjusted CI above 0. *If P1 fails while question/modal words still turn, the result is about grammar or function words, not mental operations.*
+* P2. Mental nouns turn more than concrete nouns, *and* more than abstract nouns. If only the first holds, it is concreteness, not mentality.
+* P3. The same contrasts show no effect in the untrained model.
+
+### Run (J-lens is cached, each step takes seconds)
+
+```
+python holonomy.py --bands 10-12,17-19,24-26 --out results_ws
+mkdir results_ws_random
+copy results_random\jlens_Qwen3-1.7B-random_c8.pt results_ws_random\
+python holonomy.py --random_init --bands 10-12,17-19,24-26 --out results_ws
+python operations.py results_ws results_ws_random
+```
+Output: `results_ws/ops_summary.txt` and `results_ws/ops.png`.
+
+**If P1 holds, the next step is causal:** push along a mental-operation direction (and along a physical-verb direction as the control) at the early workspace, then check whether the model's actual *computation* changes (an arithmetic or multi-hop prompt), not only its next word. That is the difference between a word that warps and a direction that *is* an operation.
+
+---
+
+## Background: how this repo got here (the spiral line, now closed)
+
+**Does a frozen language model already contain a spiral, waiting for the loop to be closed?** That was the morning question. The answer, recorded below, is no, and the things-vs-operations split above is what survived.
 
 Claude's half of the double run. Sol and Astra have their own repos on the same question.
 
@@ -140,5 +190,5 @@ Prompted by Neon's audit: the first run's S band (layers 3–6) sits in the pre-
 * Holds: three J-space blocks across depth (matches Gurnee et al.). The block frames don't close under rotation; inside the workspace the residual is small, stable, and lies in the planes of question/reasoning words, while concrete nouns stay still.
 * Retracted: the motor→sensory mirror and any link to cortical spiral chirality. The large first-run angles came from the pre-workspace band.
 * Failed: the fitted rotation H does not predict a closed loop's dynamics (the vocabulary loop here, the hidden-state loop in Sol's run).
-* Conceptual: "rotate to fit" (Murphy & Brostow) is a static change of coordinates. A spiral needs something that iterates it in time, and nothing in a frozen model iterates H. A cortical spiral wave is a physical wave in tissue (Ye et al.), and its link to the underlying axon anatomy is a correlation; the paper leaves causality open. They are different objects that share the word "rotation".
+* Conceptual: "rotate to fit" (Murphy & Brostow) is a static change of coordinates. A spiral needs something that iterates it in time, and nothing in a frozen model iterates H. A cortical spiral wave is a physical wave in tissue. In the published version (Ye et al., *Science*, June 2026), cutting the circular circuitry in somatosensory cortex reduced rotating waves even in the untouched motor cortex (MOp 3.4 → 1.9, MOs 2.1 → 1.3 centres/s), so the anatomy causally shapes the waves. Large waves are recruited on correct visuomotor trials, but the task was not run on cut mice, so whether the waves cause success is still a correlation. The authors compare the waves to a clock or radar sweep supplying context, analogous to self-attention (Muller, Churchland & Sejnowski 2024). They are different objects that share the word "rotation".
 * Kept: an exact all-layer J-lens (about 30 min on an RTX 3060, cached) and the holonomy / Wilson-loop measure, for reuse.
