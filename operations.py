@@ -74,6 +74,8 @@ def adjusted_diff(W, m, ca, cb, nboot=2000, rng=None):
 
     allsel = np.arange(len(idx))
     est = fit(allsel)
+    if nboot == 0:
+        return float(est), None
     boots = [fit(rng.choice(allsel, len(allsel))) for _ in range(nboot)]
     return float(est), [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]
 

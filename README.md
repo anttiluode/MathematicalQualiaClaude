@@ -12,7 +12,7 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
 
-**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B: all three predictions held, and the untrained control shows nothing. One model so far; not yet shown to be causal.** Results directly below.
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B (all three predictions held; untrained control null). The replication in SmolLM2-1.7B kept "things stay put" but FAILED the primary "operations warp" contrast. A band sweep across both models is next. Not shown to be causal.** Results directly below.
 
 ### Result (Qwen3-1.7B, workspace bands 10–12 → 17–19 → 24–26; `results_ws/ops_summary.txt`)
 
@@ -35,7 +35,31 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Limits.** One model, one band choice, J-lens averaged over 12 English contexts, lexicon written by one author (fixed before the run). Context breadth (how many different frames a word appears in) is not directly controlled; it is only partly covered by using polysemous physical verbs (run, cut, break). Nothing here yet shows these directions *do* the operations.
 
-**Next.** (1) Replicate in another model family (one command, below). (2) The causal test: push along an operation direction (with a physical-verb direction as the control) in the early workspace and check whether the model's *computation* changes on arithmetic or multi-hop prompts, not only its next word.
+### Replication in SmolLM2-1.7B (Llama architecture, different data): the primary contrast FAILED
+
+Bands set before the run, by proportion of depth: 8–10 → 14–16 → 20–22 (`results_smol/ops_summary.txt`).
+
+| contrast | Qwen3-1.7B | SmolLM2-1.7B |
+|---|---|---|
+| **mental verbs vs physical verbs** (primary) | **0.72**, Holm p 0.0006 | **0.56**, Holm p 1.0 (adjusted CI −0.18…+0.66) |
+| mental nouns vs concrete nouns | 0.78 | **0.85**, Holm p 0.0005 |
+| mental nouns vs abstract nouns | 0.81 | 0.67, Holm p 0.10 |
+| question/logic vs plain function | 0.91 | 0.52 |
+| modals vs plain function | 0.89 | 0.53 |
+
+What replicated: **things stay put.** In both models, concrete nouns and concrete adjectives are among the least turned groups (Qwen 30th / 16th percentile, SmolLM2 16th / 12th), and mental nouns turn more than concrete nouns. What did not: **operations specifically warp.** In SmolLM2, mental verbs do not beat physical verbs, and question words and modals do not beat plain function words. SmolLM2's most-turned words are formal/literary register and fragments (*consid, occasion, upon, toler, latter, considerable, oblig, merely*). Its least turned are everyday words (*talking, let, meat, came, school, mother, ask, get, people*).
+
+A caveat, noted after the result: SmolLM2's J-space CKA has **two** blocks with a sharp boundary at layer 13|14 (Qwen has three), so its pre-set loop crossed that boundary. Choosing new bands after seeing the failure would be a forking path. Instead, `sweep.py` maps the contrasts over **every** equally spaced loop in each model, with the random-weight model as the null map, and reports medians and shares rather than the best loop.
+
+```
+python sweep.py --model Qwen/Qwen3-1.7B --jdir results
+python sweep.py --model HuggingFaceTB/SmolLM2-1.7B --jdir results_smol
+python sweep.py --model Qwen/Qwen3-1.7B --jdir results_random --random_init
+```
+
+**Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
+
+**Next.** (1) The sweeps above. (2) A third model family if the sweeps disagree. (2) The causal test: push along an operation direction (with a physical-verb direction as the control) in the early workspace and check whether the model's *computation* changes on arithmetic or multi-hop prompts, not only its next word.
 
 ```
 python holonomy.py --model HuggingFaceTB/SmolLM2-1.7B --bands 8-10,14-16,20-22 --out results_smol
