@@ -12,7 +12,35 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
 
-**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status: preliminary observation. The test below decides it.**
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B: all three predictions held, and the untrained control shows nothing. One model so far; not yet shown to be causal.** Results directly below.
+
+### Result (Qwen3-1.7B, workspace bands 10–12 → 17–19 → 24–26; `results_ws/ops_summary.txt`)
+
+| contrast (operation vs thing) | held equal | AUC | Holm p | after frequency + norm adjustment | frequency-matched pairs | untrained AUC |
+|---|---|---|---|---|---|---|
+| **mental verbs vs physical verbs** (primary) | both verbs | **0.72** | **0.0006** | **+0.86 SD [+0.46, +1.28]** | op higher in 72% | 0.41 |
+| mental nouns vs concrete nouns | both nouns | 0.78 | 0.0006 | +0.64 SD [+0.32, +1.00] | 71% | 0.60 |
+| mental nouns vs abstract nouns | both abstract | 0.81 | 0.0006 | +0.76 SD [+0.38, +1.13] | 77% | 0.47 |
+| question/logic vs plain function words | all function words | 0.91 | 0.0005 | +1.79 SD [+1.03, +2.63] | 94% | 0.38 |
+| modals vs plain function words | all function words | 0.89 | 0.0005 | +1.18 SD [+0.56, +1.92] | 89% | 0.58 |
+
+* **P1 holds.** Mental verbs turn more than physical verbs, so the effect is not grammar.
+* **P2 holds.** Mental nouns turn more than concrete *and* more than abstract non-mental nouns (money, law, war), so it is not concreteness either.
+* **P3 holds.** In the untrained model no contrast is significant (AUC 0.38–0.60).
+* **Robustness.** On held-out words only (not used to fit the loop), the AUCs are 0.73 / 0.81 / 0.77 / 0.94 / 1.00. Dropping the 10 most-turned mental verbs still leaves AUC 0.63.
+
+**What the signature is, and is not.** It lives in the *lap turn*: the part of a word's change that the three depth-to-depth maps fail to agree on (the loop's curvature). It is not raw change: plain function words drift the most of any group from first to last band (97th percentile) but barely turn. It is not per-edge misfit either: physical verbs misfit individually (74th percentile) but their misfits are consistent around the loop. **Things ride straight through. Plain function words change a lot, but consistently. Operations come back turned: they sit where the depth maps disagree.**
+
+**Texture.** Among mental verbs the most turned are *calculate, suppose, analyze, notice, decide, determine, explain, solve*; the least turned are *figure, remember, prove, believe, intend, think*. Among physical verbs the most turned are *hold, catch, pull, grab*, all of which double as relational verbs ("this holds", "catch the error"); the least turned are *dance, throw, cook, drink, pour, eat*. Across all 4026 words the top includes *how, why, what, which, whom, whose, calculate, considering, describe, compared, analyze, suppose, ensure, follows*. Reading: the turn tracks **active computational and relational operations**, more than mental *states* (believe, intend) and far more than bodily actions.
+
+**Limits.** One model, one band choice, J-lens averaged over 12 English contexts, lexicon written by one author (fixed before the run). Context breadth (how many different frames a word appears in) is not directly controlled; it is only partly covered by using polysemous physical verbs (run, cut, break). Nothing here yet shows these directions *do* the operations.
+
+**Next.** (1) Replicate in another model family (one command, below). (2) The causal test: push along an operation direction (with a physical-verb direction as the control) in the early workspace and check whether the model's *computation* changes on arithmetic or multi-hop prompts, not only its next word.
+
+```
+python holonomy.py --model HuggingFaceTB/SmolLM2-1.7B --bands 8-10,14-16,20-22 --out results_smol
+python operations.py results_smol
+```
 
 ### The test (fixed before the run)
 
