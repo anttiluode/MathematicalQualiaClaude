@@ -12,7 +12,7 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
 
-**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B (all three predictions held; untrained control null). The replication in SmolLM2-1.7B kept "things stay put" but FAILED the primary "operations warp" contrast. A band sweep across both models is next. Not shown to be causal.** Results directly below.
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B (all three predictions held; untrained control null). The replication in SmolLM2-1.7B kept "things stay put" but FAILED the primary "operations warp" contrast. A band sweep then showed the same depth profile in both models: operations turn in the middle (~0.4–0.6 depth), and the sign flips late. That is exploratory; a blind test on a third family (OLMo-2) is pre-registered below. Not shown to be causal.** Results directly below.
 
 ### Result (Qwen3-1.7B, workspace bands 10–12 → 17–19 → 24–26; `results_ws/ops_summary.txt`)
 
@@ -55,6 +55,30 @@ A caveat, noted after the result: SmolLM2's J-space CKA has **two** blocks with 
 python sweep.py --model Qwen/Qwen3-1.7B --jdir results
 python sweep.py --model HuggingFaceTB/SmolLM2-1.7B --jdir results_smol
 python sweep.py --model Qwen/Qwen3-1.7B --jdir results_random --random_init
+```
+
+### The sweep: the same depth profile in both models (exploratory, done after the failed replication)
+
+![depth profile](depth_profile.png)
+
+Every equally spaced loop was mapped in each model (132 loops in Qwen, 90 in SmolLM2, 132 in random-weight Qwen); the curve is the median AUC for loops starting at each relative depth.
+
+* **Mental vs physical verbs (left).** Both trained models trace the same shape. Physical verbs turn more when the loop starts early (below ~0.3 depth). **Mental verbs turn more when the loop starts at ~0.4–0.6 depth** (peak: Qwen 0.72 at 0.50, SmolLM2 0.64 at 0.50; best single loops 0.81 and 0.70). Physical verbs turn more again late (above ~0.65). Random weights stay flat at ~0.5.
+* **Mental vs concrete nouns (middle).** Both models: mental nouns turn more in the middle (Qwen 0.74, SmolLM2 0.89), then a **strong reversal** late (down to 0.05–0.2): there, concrete nouns turn more.
+* **Question words vs plain function words (right).** Strong in Qwen only (0.95 at mid-depth). SmolLM2 does not separate from random. Not replicated.
+
+So the pre-set SmolLM2 loop (8–10 → 14–16 → 20–22) failed because it ran from the middle region into the late region, where the sign flips. Qwen's pre-set loop happened to sit mostly in the middle.
+
+**Reading (a hypothesis, not a result):** *in the middle the model is thinking, at the end it is speaking.* In the middle, operations are in motion and things hold still. Near the output, the roles swap: concrete content words move as the next word is prepared, and operations have settled.
+
+This map was made after a failure, so it is exploratory. It becomes a result only if a third model family, run blind, shows the same shape. **Pre-registered for OLMo-2-1B (written before running it):**
+* **P4.** Primary contrast, median AUC over loops starting at relative depth 0.4–0.6: **> 0.58**; for loops starting below 0.25: **< 0.5**; for loops starting above 0.7: **< 0.5**.
+* **P5.** Mental vs concrete nouns: peak median AUC in 0.3–0.6 **> 0.6**, and loops starting above 0.7 **< 0.4**.
+
+```
+python holonomy.py --model allenai/OLMo-2-0425-1B --out results_olmo
+python sweep.py --model allenai/OLMo-2-0425-1B --jdir results_olmo
+python depth_profile.py results:Qwen3-1.7B:28 results_smol:SmolLM2-1.7B:24 results_olmo:OLMo-2-1B:16 results_random:Qwen-random:28
 ```
 
 **Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
