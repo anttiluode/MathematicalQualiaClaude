@@ -1,0 +1,73 @@
+HOLONOMY OF THE S -> W -> M -> S LOOP   (OLMo-2-0425-1B, 4026 words, k=128)
+bands: {'S': [2, 3, 4], 'W': [6, 7, 8, 9, 10], 'M': [12, 13, 14, 15]}
+
+edges (held-out cosine after rotation, det, mean turn):
+  S->W: cos 0.899  det +1  turn 0.386 rad   | mirror forbidden: cos 0.8989, mirror gain +0.0000, better for 0% of held-out words
+  W->M: cos 0.849  det +1  turn 0.414 rad   | mirror forbidden: cos 0.8486, mirror gain +0.0000, better for 0% of held-out words
+  M->S: cos 0.682  det -1  turn 0.680 rad   | mirror forbidden: cos 0.6815, mirror gain +0.0000, better for 51% of held-out words
+  shuffled-null edge cos: -0.001
+
+H: Wilson loop tr(H)/k = 0.9416   (1 = loop closes; null 0.0016 +- 0.0059)
+   det -1   top angles/lap: 3.142, 1.719, 0.910, 0.847, 0.653, 0.505, 0.396, 0.349
+split-half: Wilson 0.9281 / 0.9349, top-plane overlap 0.500 (random 0.062), top-8 angle rel. diff 0.237
+
+G (stretch kept): stretch fraction 0.558
+  mode theta 3.142 rad/lap  rho 0.002  pitch -2.044
+  mode theta 1.286 rad/lap  rho 0.001  pitch -5.173
+  mode theta 0.722 rad/lap  rho 0.012  pitch -6.115
+  mode theta 0.644 rad/lap  rho 0.017  pitch -6.297
+  mode theta 0.345 rad/lap  rho 0.035  pitch -9.742
+  mode theta 0.137 rad/lap  rho 0.084  pitch -18.133
+  mode theta 0.081 rad/lap  rho 0.132  pitch -25.146
+  mode theta 0.076 rad/lap  rho 0.032  pitch -45.452
+
+rotation planes of H (largest angle first) and the words living in them:
+  theta 1.719: need, add, ahead, arr, nav, tab, suit, dat, compet, pros, assess, collect
+  theta 0.910: third, suit, theme, min, exposure, pun, prem, remote, fourth, beta, logger, ant
+  theta 0.847: fort, super, home, next, sign, poll, him, sender, these, orphan, shadow, male
+  theta 0.653: add, contrast, uniform, session, dat, addresses, second, pun, face, compared, classes, band
+  theta 0.505: exchange, fmt, meant, font, ess, cal, built, nav, doctor, hous, add, glob
+  theta 0.396: influ, becomes, dict, expect, checked, representing, represents, search, link, prime, space, fly
+
+CENTRE (most energy in the top planes): add, pun, second, dat, class, uniform, band, face, min, tab, contrast, fort, reliable, reached, addresses, need, third, suit, session, hel, self, free, reach, compet, understand
+STILL  (least energy in the top planes): isinstance, csv, fat, cultural, supposed, grown, sector, upcoming, structures, bey, ident, didn, death, launch, camp, mother, have, died, markets, science, layer, doesn, rat, probably, logic
+MOST TURNED by one lap: second(0.26), ton(0.25), his(0.24), add(0.24), reached(0.24), inner(0.23), reach(0.23), person(0.22), dat(0.22), need(0.22), class(0.22), pun(0.22), named(0.22), resistance(0.21), band(0.21), third(0.21), insurance(0.21), techn(0.20), suit(0.20), covers(0.20)
+
+walks, every 3rd lap. H: nearest OTHER word to the whole vector (cos to start);
+moving: nearest word by the part in the top planes only; G: with stretch (|y|).
+       dog H: dogs(1.00) > dogs(0.95) > dogs(0.85) > dogs(0.73) > laugh(0.62) > grand(0.54) > grand(0.50) > busy(0.46) > pat(0.41)
+           moving: dog > activ > detailed > grown > drawing > mes > comparison > areas > bath
+           G: dogs > dogs > hurt > hurt > hurt > hurt > hurt > hurt > hurt   |y| 0.46 -> 0.11
+     water H: air(1.00) > sand(0.95) > pump(0.82) > salt(0.68) > salt(0.55) > salt(0.46) > salt(0.40) > salt(0.36) > salt(0.32)
+           moving: water > rest > came > customers > locations > task > routes > sensor > influence
+           G: air > dry > salt > salt > cool > bare > bare > bare > bare   |y| 0.48 -> 0.08
+     music H: song(1.00) > song(0.95) > song(0.89) > song(0.83) > song(0.75) > song(0.67) > songs(0.59) > blue(0.50) > blue(0.42)
+           moving: music > suggested > regarding > sort > gave > students > sexy > peer > aspect
+           G: song > songs > songs > songs > songs > paint > baby > baby > baby   |y| 0.48 -> 0.10
+      king H: father(1.00) > secret(0.94) > secret(0.83) > secret(0.71) > secret(0.62) > secret(0.55) > secret(0.50) > music(0.48) > music(0.45)
+           moving: king > pages > responsible > young > beer > orders > attorney > nos > tuple
+           G: father > brother > brother > moon > moon > hurt > hurt > hurt > hurt   |y| 0.45 -> 0.08
+       red H: yellow(1.00) > yellow(0.96) > yellow(0.88) > bright(0.79) > light(0.71) > light(0.64) > voice(0.58) > voice(0.53) > voice(0.48)
+           moving: red > times > changed > alert > retail > boolean > finger > prepare > around
+           G: yellow > white > black > black > bare > bare > bare > bare > bare   |y| 0.47 -> 0.12
+       run H: ran(1.00) > runs(0.95) > runs(0.86) > runs(0.75) > runs(0.67) > gro(0.61) > gro(0.53) > gro(0.47) > rock(0.42)
+           moving: run > anim > alle > than > middle > casino > car > prefix > clients
+           G: ran > down > down > down > down > down > down > down > down   |y| 0.41 -> 0.08
+     river H: deep(1.00) > deep(0.95) > banks(0.87) > bro(0.76) > bro(0.68) > bro(0.62) > king(0.56) > strong(0.52) > heart(0.47)
+           moving: river > animation > bus > test > adjust > additional > spect > opts > forg
+           G: deep > wild > wild > wild > wild > moon > moon > moon > moon   |y| 0.50 -> 0.08
+     bread H: coffee(1.00) > coffee(0.94) > coffee(0.83) > cro(0.71) > salt(0.61) > salt(0.53) > squ(0.47) > hot(0.42) > coffee(0.40)
+           moving: bread > prepar > means > strateg > scient > possible > ord > going > err
+           G: coffee > coffee > coffee > coffee > brown > brown > brown > brown > brown   |y| 0.45 -> 0.10
+      star H: stars(1.00) > stars(0.96) > stars(0.87) > stars(0.76) > stars(0.65) > song(0.55) > song(0.48) > song(0.43) > paper(0.39)
+           moving: star > letter > save > maximum > checked > killing > letter > save > password
+           G: stars > blue > blue > moon > moon > moon > bare > bare > bare   |y| 0.46 -> 0.11
+    doctor H: girls(1.00) > girls(0.92) > boy(0.79) > names(0.67) > town(0.55) > streets(0.45) > cities(0.36) > cities(0.33) > baby(0.30)
+           moving: doctor > tag > mon > matrix > enabled > legend > country > registered > through
+           G: girls > movies > movies > baby > baby > baby > baby > baby > baby   |y| 0.48 -> 0.10
+    garden H: flower(1.00) > flower(0.96) > village(0.87) > village(0.77) > flower(0.66) > flower(0.56) > flower(0.47) > bath(0.39) > bath(0.32)
+           moving: garden > disc > watch > parameters > arrested > regular > bomb > fif > solutions
+           G: flower > village > summer > summer > summer > moon > moon > moon > moon   |y| 0.52 -> 0.09
+     train H: training(1.00) > training(0.93) > training(0.79) > tracks(0.62) > tracks(0.46) > mostly(0.33) > mostly(0.20) > mostly(0.10) > mostly(0.01)
+           moving: train > quantity > qui > recommend > camp > eventually > weap > rect > bes
+           G: training > track > jump > gear > gear > phone > phone > phone > phone   |y| 0.41 -> 0.06
