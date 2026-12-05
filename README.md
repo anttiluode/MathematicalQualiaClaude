@@ -2,7 +2,7 @@
 
 ## Things stay put in the middle.
 
-*In the middle layers of three model families, the frame holds still for concrete things and turns for mental and abstract ones, whichever sentences the lens is averaged over. What moves near the output depends on the context.*
+*In the middle layers of three model families, the J-lens frame holds still for concrete things and turns for mental words; in Qwen this also survives swapping the lens's contexts for unrelated abstract ones. What moves near the output depends on the context.*
 
 Inside the workspace band of Qwen3-1.7B (the middle layers where, per Gurnee et al., the J-lens reads what the model could say), we measured how each word's J-lens direction changes from the early workspace (layers 10–12) to the middle (17–19) to the late workspace (24–26). After removing the one rotation that best explains every word's change, a small residual turn is left. It is not spread evenly:
 
