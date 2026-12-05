@@ -1,6 +1,8 @@
 # MathematicalQualiaClaude
 
-## Things stay put. Operations warp.
+## Things stay put in the middle.
+
+*In the middle layers of three model families, the frame holds still for concrete things and turns for mental and abstract ones, whichever sentences the lens is averaged over. What moves near the output depends on the context.*
 
 Inside the workspace band of Qwen3-1.7B (the middle layers where, per Gurnee et al., the J-lens reads what the model could say), we measured how each word's J-lens direction changes from the early workspace (layers 10–12) to the middle (17–19) to the late workspace (24–26). After removing the one rotation that best explains every word's change, a small residual turn is left. It is not spread evenly:
 
@@ -12,7 +14,7 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
 
-**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, night): across three model families, "things hold still in the middle, and move near the output" holds. "Mental-operation verbs turn more than physical verbs" passed in Qwen but failed its blind test in OLMo-2 (pre-registered P4). Not shown to be causal.** Results directly below.
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, late): "things stay put in the middle" holds across three model families and two context sets. "Operations warp" (verbs) is Qwen-strong only. The late reversal was context-dependent and is withdrawn. Not shown to be causal.** Results directly below.
 
 ### Result (Qwen3-1.7B, workspace bands 10–12 → 17–19 → 24–26; `results_ws/ops_summary.txt`)
 
@@ -117,6 +119,24 @@ python holonomy.py --context_set abstract --bands 10-12,17-19,24-26 --out result
 python sweep.py --model Qwen/Qwen3-1.7B --jdir results_abs
 python depth_profile.py results:Qwen-concrete-contexts:28 results_abs:Qwen-abstract-contexts:28 results_random:Qwen-random:28 --out=depth_profile_contexts.png
 ```
+
+### P6 result: the middle survives the context swap; the late reversal does not
+
+Qwen3-1.7B, J-lens averaged over the abstract set (law, logic, mathematics, ethics; no test words). Scored as pre-registered (`results_abs/sweep.csv`, `depth_profile_contexts.png`):
+
+![contexts](depth_profile_contexts.png)
+
+| mental vs concrete nouns | concrete contexts | abstract contexts | criterion | verdict |
+|---|---|---|---|---|
+| middle (loops starting at 0.35–0.60 depth) | 0.67 | **0.64** | > 0.62 (withdraw if < 0.55) | **pass** |
+| late (starting above 0.70) | 0.18 | **0.67** | < 0.40 | **FAIL** |
+
+* **The middle is not context matching.** The abstract contexts are topically closer to the mental nouns, so the context-matching explanation predicts the middle effect should shrink or invert. It stayed at 0.64. Mental verbs vs physical verbs in the middle also holds (0.60, vs 0.68 before).
+* **The late reversal was the contexts.** With concrete-scene contexts, concrete nouns moved most near the output. With abstract contexts they don't (0.67, no reversal). The plain reading: near the output the J-lens follows what the context is about to say, so the words that move late are the ones relevant to the context. That part is **withdrawn as a general claim**.
+* Early layers also depend on context: with abstract contexts, concrete nouns turn more early (0.29).
+* Question words and modals still flip late in both context sets (late 0.38 / 0.28 with abstract contexts), so their late flip does not come from the contexts.
+
+**Standing claim after P1–P6:** in the middle of the model (~35–60% depth), the J-lens frame holds still for concrete things and turns for mental (and abstract-mental) words. This holds in three model families (Qwen3, SmolLM2, OLMo-2; random weights flat) and under two unrelated context sets (Qwen). Mental verbs vs physical verbs shows the same mid-depth hump, but it is strong only in Qwen and failed its blind test in OLMo-2. Not shown to be causal.
 
 **Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
 
