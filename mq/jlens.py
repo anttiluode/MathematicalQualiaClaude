@@ -37,9 +37,31 @@ CONTEXTS = [
 ]
 
 
-def context_ids(tok, n_contexts):
+# Added after Neon's audit (Dec 5 2026): the default set above is concrete physical
+# scenes and contains 13 of the test-category words, all on the concrete/physical
+# side. This set is abstract reasoning (law, logic, mathematics, ethics) and contains
+# NO content word from any test category (checked in tests/test_contexts.py).
+ABSTRACT_CONTEXTS = [
+    "If a set contains every element that is larger than its own square, then the set is empty exactly when each element is at most one.",
+    "The court held that a contract signed under pressure is void, since consent obtained through threat is not genuine consent.",
+    "Philosophers disagree about whether moral duties exist independently of human attitudes or arise only from shared conventions.",
+    "A function is continuous at a point when tiny changes in the input produce arbitrarily tiny changes in the output.",
+    "Critics claim that the principle of charity requires us to read an opponent's position in its strongest possible form.",
+    "Every prime larger than two is odd, so the sum of two such primes is always an even number.",
+    "The committee's report found that the definition of fairness used in the study was vague and inconsistent across sections.",
+    "Probability measures how strongly the available evidence supports a claim, and it changes as further evidence becomes available.",
+    "An obligation that cannot be fulfilled is, on most accounts, no obligation at all, which is why impossible duties are rejected.",
+    "The statement is true in every model of the axioms, yet no finite sequence of steps derives it from them.",
+    "Identity over change remains puzzling: if every component of a system is replaced, it is unclear in what respect it remains the same system.",
+    "Justice, on this account, consists in giving each person what is owed, though accounts differ about what is owed and to whom.",
+]
+
+CONTEXT_SETS = {"concrete": CONTEXTS, "abstract": ABSTRACT_CONTEXTS}
+
+
+def context_ids(tok, n_contexts, context_set="concrete"):
     out = []
-    for text in CONTEXTS[:n_contexts]:
+    for text in CONTEXT_SETS[context_set][:n_contexts]:
         ids = tok.encode(text, add_special_tokens=False)
         out.append(ids)
     return out

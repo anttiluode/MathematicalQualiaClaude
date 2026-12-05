@@ -103,6 +103,21 @@ The shape is present in OLMo (verbs: 0.36 early, rising to 0.66 at 0.56, falling
 
 **Known-adjacent:** late layers prepare concrete next-token content (logit-lens and tuned-lens results), which fits concrete words moving near the output. Claim 1 adds that, inside the middle J-space, concrete things are the *still* part of the frame across three families, and that the stillness reverses near the output.
 
+### Neon's code audit (Dec 5 2026): one serious confound, and the pre-registered test for it
+
+* **Context bias (serious).** The J-lens was averaged over 8 short sentences, mostly concrete physical scenes (fisherman, bread, train, garden). They contain 13 test-category words, all on the concrete/physical side (sand, bread, salt, water, river, snow, train, garden, house, red, catch, close, small). "Things stay put" could mean "words that match the contexts stay put." Fix: a second context set, `--context_set abstract` (12 sentences of law, logic, mathematics and ethics), containing **no** content word of any test category (`tests/test_contexts.py`).
+* **Loop position vs loop width.** Late loops are forced to be narrow. Checked: with narrow loops only (spacing ≤ 3), the same profile appears (`depth_profile_s3.png`; SmolLM2's verb peak even rises to 0.68). The effect follows position in depth, not width.
+* **Broken file.** `results/holonomy_report.json` had git merge-conflict markers (from `git pull --autostash`); repaired. The full-loop mirror gain in it is 2.1e-5, helping 50.15% of words: a coin flip, as already retracted.
+* **Only 38% of band variance is kept** in the k = 128 pooled subspace. Noted; not yet varied.
+
+**Pre-registered P6 (Qwen3-1.7B, abstract contexts, written before running):** mental vs concrete nouns, median AUC over loops starting at 0.35–0.60 relative depth **> 0.62**, and over loops starting above 0.70 **< 0.40**. If the middle value falls **below 0.55**, "things stay put" was context matching and is withdrawn.
+
+```
+python holonomy.py --context_set abstract --bands 10-12,17-19,24-26 --out results_abs
+python sweep.py --model Qwen/Qwen3-1.7B --jdir results_abs
+python depth_profile.py results:Qwen-concrete-contexts:28 results_abs:Qwen-abstract-contexts:28 results_random:Qwen-random:28 --out=depth_profile_contexts.png
+```
+
 **Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
 
 **Next.** (1) The sweeps above. (2) A third model family if the sweeps disagree. (2) The causal test: push along an operation direction (with a physical-verb direction as the control) in the early workspace and check whether the model's *computation* changes on arithmetic or multi-hop prompts, not only its next word.

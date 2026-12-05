@@ -58,13 +58,14 @@ def run_holonomy(model, tok, a, log=print, tag="model"):
     rng = np.random.default_rng(a.seed)
 
     # ---- 1. J-lens (cached)
-    jpath = os.path.join(a.out, f"jlens_{tag}_c{a.contexts}.pt")
+    cs = "" if a.context_set == "concrete" else f"_{a.context_set}"
+    jpath = os.path.join(a.out, f"jlens_{tag}{cs}_c{a.contexts}.pt")
     if os.path.exists(jpath):
         log(f"[1] loading cached J-lens {jpath}")
         J = torch.load(jpath).float()
     else:
         log(f"[1] computing J-lens: {a.contexts} contexts, {a.rows} rows/pass")
-        J = compute_jlens(model, context_ids(tok, a.contexts), rows=a.rows, skip=a.skip, log=log)
+        J = compute_jlens(model, context_ids(tok, a.contexts, a.context_set), rows=a.rows, skip=a.skip, log=log)
         torch.save(J.half(), jpath)
     L, d = J.shape[0], J.shape[1]
 
@@ -330,6 +331,8 @@ def build_args(argv=None):
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--contexts", type=int, default=8)
+    ap.add_argument("--context_set", default="concrete", choices=["concrete", "abstract"],
+                    help="sentences the J-lens is averaged over (see mq/jlens.py)")
     ap.add_argument("--rows", type=int, default=16, help="cotangent rows per backward pass (VRAM vs speed)")
     ap.add_argument("--skip", type=int, default=2, help="ignore the first positions (attention sink)")
     ap.add_argument("--words", type=int, default=4000)
