@@ -1,0 +1,73 @@
+HOLONOMY OF THE S -> W -> M -> S LOOP   (Qwen3-1.7B, 4000 words, k=128)
+bands: {'S': [3, 4, 5, 6], 'W': [11, 12, 13, 14, 15, 16, 17], 'M': [22, 23, 24, 25, 26]}
+
+edges (held-out cosine after rotation, det, mean turn):
+  S->W: cos 0.795  det +1  turn 0.790 rad
+  W->M: cos 0.837  det +1  turn 0.331 rad
+  M->S: cos 0.598  det -1  turn 0.935 rad
+  shuffled-null edge cos: 0.002
+
+H: Wilson loop tr(H)/k = 0.8978   (1 = loop closes; null 0.0017 +- 0.0072)
+   det -1   top angles/lap: 3.142, 1.959, 1.311, 1.126, 0.999, 0.929, 0.744, 0.650
+split-half: Wilson 0.8836 / 0.8825, top-plane overlap 0.220 (random 0.062), top-8 angle rel. diff 0.105
+
+G (stretch kept): stretch fraction 0.700
+  mode theta 3.142 rad/lap  rho 0.002  pitch -2.027
+  mode theta 1.228 rad/lap  rho 0.001  pitch -5.461
+  mode theta 0.937 rad/lap  rho 0.003  pitch -6.318
+  mode theta 0.580 rad/lap  rho 0.007  pitch -8.663
+  mode theta 0.371 rad/lap  rho 0.024  pitch -10.014
+  mode theta 0.326 rad/lap  rho 0.020  pitch -12.037
+  mode theta 0.245 rad/lap  rho 0.055  pitch -11.849
+  mode theta 0.243 rad/lap  rho 0.034  pitch -13.919
+
+rotation planes of H (largest angle first) and the words living in them:
+  theta 1.959: measures, pen, measure, vis, ment, press, attr, dif, ship, kernel, glob, future
+  theta 1.311: records, trial, written, mes, tested, commission, writing, ped, twe, write, album, packages
+  theta 1.126: ang, circle, translate, fac, carry, dom, ter, prefix, suc, list, reli, myself
+  theta 0.999: hall, cost, stream, act, goals, print, fab, bott, goal, foreign, settings, delivered
+  theta 0.929: bot, mar, method, recover, factory, entries, driving, proof, convert, aggress, raised, interpret
+  theta 0.744: catch, played, dom, trad, builder, fmt, sol, caught, solo, ordered, sounds, traditional
+
+CENTRE (most energy in the top planes): dom, proof, pros, records, ter, ment, ang, prefix, pen, enter, pand, esc, circle, translate, fix, corpor, cancel, future, kernel, mes, measures, carry, dur, inst, hall
+STILL  (least energy in the top planes): get, oil, getting, nothing, providing, implemented, widget, tough, nice, scient, html, excited, integer, maybe, scientists, good, evil, here, got, frag, songs, revenue, applicable, seems, amazing
+MOST TURNED by one lap: ref(0.33), rad(0.32), dom(0.32), pros(0.32), dur(0.31), print(0.30), foc(0.30), sam(0.30), esc(0.30), measures(0.30), dig(0.30), repe(0.30), repeat(0.29), levels(0.29), reflect(0.29), paying(0.29), action(0.29), pen(0.29), worth(0.29), press(0.29)
+
+walks, every 3rd lap. H: nearest OTHER word to the whole vector (cos to start);
+moving: nearest word by the part in the top planes only; G: with stretch (|y|).
+       dog H: dogs(1.00) > dogs(0.90) > hole(0.75) > die(0.59) > six(0.48) > off(0.43) > down(0.41) > down(0.40) > down(0.38)
+           moving: dog > development > variable > role > mes > stre > wine > seven > alcohol
+           G: dogs > drink > drink > drink > grow > grow > grow > grow > grow   |y| 0.22 -> 0.07
+     water H: sand(1.00) > wash(0.92) > small(0.80) > close(0.69) > low(0.59) > low(0.48) > low(0.40) > under(0.30) > under(0.22)
+           moving: water > checks > address > charg > govern > charg > peace > vary > exerc
+           G: sand > green > wet > black > black > black > black > black > black   |y| 0.24 -> 0.05
+     music H: songs(1.00) > songs(0.90) > friends(0.74) > movie(0.61) > movie(0.49) > videos(0.39) > partners(0.33) > camera(0.30) > camera(0.27)
+           moving: music > existence > resc > established > full > bits > prompt > norm > but
+           G: songs > songs > love > laugh > laugh > laugh > laugh > laugh > big   |y| 0.21 -> 0.05
+      king H: rob(1.00) > wife(0.90) > wedding(0.77) > wedding(0.67) > wedding(0.57) > pop(0.46) > hide(0.39) > dot(0.36) > look(0.33)
+           moving: king > series > cable > collect > beta > san > supporting > strugg > attempts
+           G: rob > wife > wife > mad > mad > mad > mad > mad > grow   |y| 0.20 -> 0.06
+       red H: yellow(1.00) > green(0.92) > black(0.80) > bare(0.68) > low(0.59) > low(0.54) > low(0.50) > short(0.47) > short(0.41)
+           moving: red > recogn > finally > sheet > tokens > shadow > lot > pressure > mon
+           G: yellow > black > black > black > black > black > black > like > like   |y| 0.24 -> 0.07
+       run H: runs(1.00) > down(0.94) > down(0.84) > down(0.74) > down(0.65) > down(0.57) > just(0.52) > just(0.46) > just(0.42)
+           moving: run > pas > hard > prof > ast > mort > temporary > design > introduced
+           G: runs > down > down > down > down > down > down > like > like   |y| 0.24 -> 0.06
+      star H: night(1.00) > breath(0.94) > breath(0.85) > gro(0.74) > spl(0.65) > spl(0.56) > soft(0.50) > soft(0.45) > soft(0.41)
+           moving: star > attempt > status > split > vehicle > enh > associated > encounter > rig
+           G: night > breath > glo > glo > black > brown > brown > grow > grow   |y| 0.23 -> 0.07
+    doctor H: boy(1.00) > mouse(0.90) > money(0.71) > bedroom(0.57) > baby(0.51) > boys(0.47) > boys(0.39) > boys(0.26) > years(0.15)
+           moving: doctor > surpr > democr > separ > favor > rot > central > favorite > crypt
+           G: boy > boy > boy > mad > mad > mad > mad > mad > mad   |y| 0.25 -> 0.07
+    garden H: dinner(1.00) > house(0.88) > school(0.67) > homes(0.48) > homes(0.34) > homes(0.22) > homes(0.19) > fans(0.19) > fans(0.21)
+           moving: garden > pygame > stage > corporate > endif > extent > offer > effect > upcoming
+           G: dinner > house > summer > summer > summer > summer > summer > grow > grow   |y| 0.20 -> 0.05
+     train H: traffic(1.00) > cable(0.88) > cable(0.66) > offset(0.47) > offset(0.34) > cart(0.30) > cart(0.27) > hab(0.20) > hab(0.12)
+           moving: train > picked > metal > fro > remove > teams > pure > pri > sister
+           G: traffic > cable > cable > cable > bike > bike > bike > bike > bike   |y| 0.19 -> 0.03
+      gold H: blue(1.00) > blue(0.93) > blue(0.85) > blue(0.72) > pop(0.61) > pop(0.50) > dry(0.43) > dry(0.37) > dry(0.35)
+           moving: gold > idea > block > selector > activities > resolve > elig > customer > settings
+           G: blue > star > star > star > brown > brown > grow > grow > grow   |y| 0.22 -> 0.07
+     night H: morning(1.00) > morning(0.92) > hon(0.79) > hon(0.65) > wide(0.54) > bright(0.44) > soft(0.38) > soft(0.33) > soft(0.28)
+           moving: night > article > accounts > tried > design > dram > raised > advanced > taste
+           G: morning > war > glo > glo > glo > glo > glo > glo > glo   |y| 0.29 -> 0.06

@@ -1,0 +1,54 @@
+CLOSED LOOP at layer 5  (tau 1.0)   prompt: 'I keep thinking about the river, the bread, and the old song my mother used to sing'
+
+free run, what each lap would say (top 3):
+  lap  1: '.' 0.48  ' me' 0.37  ' to' 0.05   |x| 28.6  step 1.251
+  lap  2: ' I' 0.23  ' How' 0.10  ' What' 0.10   |x| 37.0  step 0.602
+  lap  3: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap  4: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap  5: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap  6: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap  7: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap  8: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap  9: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 10: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 11: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 12: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 13: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 14: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 15: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 16: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 17: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 18: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 19: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 20: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 21: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 22: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 23: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 24: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 25: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 26: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 27: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+  lap 28: '.' 0.42  ' the' 0.13  ',' 0.07   |x| 29.1  step 0.816
+  lap 29: ' I' 0.23  ' What' 0.10  ' How' 0.10   |x| 36.9  step 0.623
+  lap 30: "'m" 0.15  "'ve" 0.09  ' think' 0.09   |x| 35.4  step 0.702
+
+phase advance per lap in H's planes (free run) vs H's theta:
+  plane 0: run 1.919   H 1.959
+  plane 1: run 2.473   H 1.311
+  plane 2: run 2.068   H 1.126
+  plane 3: run 1.963   H 0.999
+
+recurrent Jacobian at start of run:
+       H_planes: kept in span 0.04, gain 0.278; eig theta@rho: 0.00@0.02, 3.14@0.00, 0.00@0.00, 1.55@0.00, 3.14@0.00, 1.37@0.00
+  random_planes: kept in span 0.05, gain 0.354; eig theta@rho: 2.06@0.00, 0.00@0.00, 3.14@0.00, 0.79@0.00, 3.14@0.00, 0.00@0.00
+     plane 0: H theta 1.959  ->  loop theta 0.000 (rho 0.01)
+     plane 1: H theta 1.311  ->  loop theta 3.142 (rho 0.00)
+     plane 2: H theta 1.126  ->  loop theta 3.142 (rho 0.01)
+     plane 3: H theta 0.999  ->  loop theta 0.000 (rho 0.00)
+recurrent Jacobian at end of run:
+       H_planes: kept in span 0.03, gain 0.395; eig theta@rho: 3.14@0.01, 1.80@0.00, 0.00@0.00, 1.35@0.00, 0.91@0.00
+  random_planes: kept in span 0.07, gain 0.172; eig theta@rho: 0.00@0.02, 1.26@0.00, 2.59@0.00, 0.00@0.00, 3.06@0.00
+     plane 0: H theta 1.959  ->  loop theta 3.142 (rho 0.01)
+     plane 1: H theta 1.311  ->  loop theta 1.342 (rho 0.00)
+     plane 2: H theta 1.126  ->  loop theta 3.142 (rho 0.01)
+     plane 3: H theta 0.999  ->  loop theta 3.142 (rho 0.00)
