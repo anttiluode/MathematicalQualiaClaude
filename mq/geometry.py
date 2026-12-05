@@ -56,6 +56,14 @@ def procrustes(A, B):
     return U @ Vt
 
 
+def procrustes_so(A, B):
+    """Best PROPER rotation (det +1): no mirror allowed."""
+    U, _, Vt = np.linalg.svd(A.T @ B)
+    D = np.ones(U.shape[0])
+    D[-1] = np.sign(np.linalg.det(U @ Vt))
+    return (U * D) @ Vt
+
+
 def ridge(A, B, lam=1e-2):
     """Least-squares linear map with ridge, scaled to the data."""
     k = A.shape[1]

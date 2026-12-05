@@ -97,8 +97,16 @@ def run_holonomy(model, tok, a, log=print, tag="model"):
     th = geo.angle_spectrum(H)
     edges = {}
     for (x, y), R, c in zip([("S", "W"), ("W", "M"), ("M", "S")], maps, cos):
+        # mirror check: refit forbidding a reflection; how much worse is it, word by word?
+        Rso = geo.procrustes_so(Y[x][train], Y[y][train])
+        Pt, Ps = geo.unit_rows(Y[x][test] @ R), geo.unit_rows(Y[x][test] @ Rso)
+        tgt = geo.unit_rows(Y[y][test])
+        cw, cso = np.sum(Pt * tgt, 1), np.sum(Ps * tgt, 1)
         edges[f"{x}->{y}"] = {"heldout_cos": c, "det": float(np.linalg.det(R)),
-                              "mean_turn_rad": float(geo.angle_spectrum(R).mean())}
+                              "mean_turn_rad": float(geo.angle_spectrum(R).mean()),
+                              "heldout_cos_no_mirror": float(cso.mean()),
+                              "mirror_gain": float(cw.mean() - cso.mean()),
+                              "mirror_gain_words_better": float(np.mean(cw > cso))}
     log(f"[4] edges {json.dumps(edges, indent=None)}")
     log(f"[5] H: Wilson tr(H)/k = {geo.wilson(H):.4f}, det = {np.linalg.det(H):+.3f}")
     log(f"    top angles per lap (rad): {np.round(th[::2][:8], 4).tolist()}")
@@ -204,7 +212,9 @@ def write_summary(r, path):
     p("")
     p("edges (held-out cosine after rotation, det, mean turn):")
     for k, v in r["edges"].items():
-        p(f"  {k}: cos {v['heldout_cos']:.3f}  det {v['det']:+.0f}  turn {v['mean_turn_rad']:.3f} rad")
+        p(f"  {k}: cos {v['heldout_cos']:.3f}  det {v['det']:+.0f}  turn {v['mean_turn_rad']:.3f} rad"
+          + (f"   | mirror forbidden: cos {v['heldout_cos_no_mirror']:.4f}, mirror gain {v['mirror_gain']:+.4f}, "
+             f"better for {v['mirror_gain_words_better']:.0%} of held-out words" if "mirror_gain" in v else ""))
     p(f"  shuffled-null edge cos: {r['null']['edge_cos_mean']:.3f}")
     p("")
     h = r["H"]

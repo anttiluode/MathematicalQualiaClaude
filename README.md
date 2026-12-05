@@ -91,3 +91,27 @@ Open / known limits:
 * Close relative: feeding back a continuous hidden state is not new (e.g. "continuous thought" / Coconut). What is new here is predicting its rotation from the J-space holonomy.
 
 *Do not hype. Do not lie. Just show.*
+
+## First run on Qwen3-1.7B (Dec 5 2026, Antti's RTX 3060)
+
+Files: `results/` (trained), `results_random/` (same architecture, untrained weights).
+
+**The turning is learned, not architectural.**
+
+| | trained | random weights |
+|---|---|---|
+| Wilson loop tr(H)/k | **0.898** | 0.9994 |
+| largest proper turn per lap | **1.96 rad** (plus one flip, π) | 0.07 rad |
+| stretch fraction of G | **0.70** | 0.10 |
+| split-half top-plane overlap (chance 0.06) | 0.22 | 0.10 |
+| edge M→S held-out cos | 0.60 (weakest edge) | 0.87 |
+| det of edge M→S | **−1 (a mirror)** | +1 |
+
+* The trained loop turns about 25× more than the untrained one, and it has about 7× more stretch. That fits the Wigner mechanism: the turn comes from non-commuting stretch.
+* The motor→sensory edge is the weakest edge, as in Sol's run. It is the only edge the fit makes a mirror (det −1); the random model's is a proper rotation. Sol's independent 16-dim loop also has exactly one reflection eigenvalue. The mirror sits on the edge where, in the mouse, spirals reverse direction across the sensory|motor border. *Unconfirmed:* the next run reports `mirror gain`, the drop in fit when the mirror is forbidden.
+* What sits at the centre of the turning planes: word fragments (`dom, pros, ment, ter, ang, esc, pand, prefix`). What stays still: common whole words (`get, nothing, maybe, good, evil, here, nice, amazing`). The mundane reading: subword pieces are the tokens whose role changes most between early layers (a piece waiting to be completed) and late layers (a prediction).
+* Rotation-only walks drift by association, then sink: water → sand → wash → small → close → low → under; music → songs → friends → movie → videos → camera; red → yellow → green → black → bare → low. With the stretch kept (G), every mode shrinks fast (ρ ≤ 0.06 per lap): a steep inward spiral.
+
+**Closed loop (`loop.py`): a stable 3-cycle, not the holonomy.** Left to run, the loop locks onto an exact period-3 orbit by lap 2 and repeats it to three decimals for 28 laps: `.` → ` I` → `'m` → `.` … So the thought circulates, at 2π/3 per lap. But a period-3 orbit shows ≈2.09 rad of phase in *any* plane, so the 1.92 vs 1.96 match in plane 0 is not evidence. The recurrent Jacobian says the same: perturbations in H's planes keep only 3–4% of their response in those planes, with |λ| ≈ 0.01. **H's planes are not this loop's dynamical planes.** Closing the loop through the vocabulary (the mouth) produced speech to itself, not a non-verbal turn. That is Gurnee et al.'s p. 56 point, reproduced. Sol's direct hidden→early-layer loop got a damped 2.6°. Neither way of closing the loop follows the geometry.
+
+Verdict: the geometry is real and learned (H, the stretch, probably the mirror). The prediction "the closed loop turns by H's angles" failed under both ways of closing tried so far.
