@@ -1,0 +1,73 @@
+HOLONOMY OF THE S -> W -> M -> S LOOP   (Qwen3-1.7B-random, 4026 words, k=128)
+bands: {'S': [10, 11, 12], 'W': [17, 18, 19], 'M': [24, 25, 26]}
+
+edges (held-out cosine after rotation, det, mean turn):
+  S->W: cos 0.963  det +1  turn 0.088 rad   | mirror forbidden: cos 0.9633, mirror gain +0.0000, better for 0% of held-out words
+  W->M: cos 0.968  det +1  turn 0.074 rad   | mirror forbidden: cos 0.9684, mirror gain +0.0000, better for 0% of held-out words
+  M->S: cos 0.932  det +1  turn 0.122 rad   | mirror forbidden: cos 0.9317, mirror gain +0.0000, better for 0% of held-out words
+  shuffled-null edge cos: 0.000
+
+H: Wilson loop tr(H)/k = 0.9999   (1 = loop closes; null 0.0015 +- 0.0059)
+   det +1   top angles/lap: 0.037, 0.035, 0.033, 0.031, 0.030, 0.029, 0.028, 0.027
+split-half: Wilson 0.9998 / 0.9998, top-plane overlap 0.128 (random 0.062), top-8 angle rel. diff 0.045
+
+G (stretch kept): stretch fraction 0.051
+  mode theta 0.012 rad/lap  rho 0.857  pitch -13.072
+  mode theta 0.010 rad/lap  rho 0.811  pitch -21.704
+  mode theta 0.009 rad/lap  rho 0.878  pitch -13.911
+  mode theta 0.009 rad/lap  rho 0.850  pitch -17.8
+  mode theta 0.009 rad/lap  rho 0.821  pitch -22.622
+  mode theta 0.009 rad/lap  rho 0.785  pitch -28.12
+  mode theta 0.008 rad/lap  rho 0.844  pitch -20.006
+  mode theta 0.008 rad/lap  rho 0.797  pitch -26.97
+
+rotation planes of H (largest angle first) and the words living in them:
+  theta 0.037: are, stone, angle, knowing, supposed, principal, obs, deliver, twice, detail, reference, goal
+  theta 0.035: beauty, retrie, contin, ple, ban, suggested, businesses, forms, possibility, forward, price, workers
+  theta 0.033: filed, most, feature, body, ready, that, aggress, executive, variable, onto, send, heart
+  theta 0.031: face, cluster, among, knew, especially, poly, consumer, vary, moment, ran, traditional, find
+  theta 0.030: redistribute, skill, pol, accur, json, capt, comment, returning, displ, suggests, bill, purpose
+  theta 0.029: readers, equipment, the, ability, mes, parents, princip, log, classic, including, liter, mess
+
+CENTRE (most energy in the top planes): contin, body, knew, ple, may, face, sat, ban, beauty, filed, cluster, strip, retrie, imp, mem, principal, leadership, individual, that, branch, rich, twice, consumer, among, nodes
+STILL  (least energy in the top planes): shop, routes, cro, hole, div, accounts, sharing, alcohol, temperature, keep, rating, paying, gun, witness, enemy, delivery, nuclear, mysql, infl, believed, stated, solar, regulations, uses, sur
+MOST TURNED by one lap: ple(0.02), contin(0.02), sec(0.02), retrie(0.02), ban(0.02), twice(0.02), their(0.02), purpose(0.02), sat(0.02), scientific(0.02), principal(0.02), vent(0.02), leadership(0.02), filed(0.02), completion(0.02), comment(0.02), stone(0.02), body(0.02), emails(0.02), forms(0.02)
+
+walks, every 3rd lap. H: nearest OTHER word to the whole vector (cos to start);
+moving: nearest word by the part in the top planes only; G: with stretch (|y|).
+       dog H: effective(1.00) > effective(1.00) > effective(1.00) > effective(0.99) > effective(0.98) > effective(0.97) > effective(0.96) > effective(0.94) > effective(0.93)
+           moving: dog > dog > dog > dog > gives > gives > gives > natur > natur
+           G: effective > effective > effective > measures > measures > measures > measures > measures > measures   |y| 0.53 -> 0.03
+     water H: always(1.00) > always(1.00) > always(0.99) > always(0.99) > always(0.98) > always(0.96) > always(0.95) > always(0.93) > always(0.90)
+           moving: water > water > water > water > water > bringing > bringing > jest > jest
+           G: always > symptoms > symptoms > symptoms > properties > properties > properties > properties > properties   |y| 0.52 -> 0.03
+     music H: changed(1.00) > changed(1.00) > changed(0.99) > changed(0.99) > hair(0.98) > hair(0.96) > hair(0.95) > hair(0.93) > hair(0.91)
+           moving: music > music > music > music > music > debt > female > female > female
+           G: changed > changed > changed > changed > disease > approach > approach > approach > approach   |y| 0.54 -> 0.03
+      king H: inspired(1.00) > collected(1.00) > collected(0.99) > collected(0.99) > goal(0.97) > goal(0.96) > goal(0.94) > goal(0.92) > goal(0.90)
+           moving: king > king > king > evid > evid > evid > doubt > rap > rap
+           G: inspired > goal > goal > goal > goal > hospital > hospital > hospital > hospital   |y| 0.53 -> 0.03
+       red H: fuck(1.00) > fuck(1.00) > exist(0.99) > leave(0.99) > leave(0.98) > leave(0.97) > degree(0.95) > degree(0.93) > degree(0.91)
+           moving: red > red > red > red > prefix > prefix > prefix > prefix > real
+           G: fuck > exist > exist > exist > exist > exist > exist > exist > exist   |y| 0.52 -> 0.03
+       run H: opinion(1.00) > opinion(1.00) > cum(1.00) > cum(0.99) > cum(0.98) > cum(0.97) > cum(0.96) > cum(0.94) > cum(0.93)
+           moving: run > run > run > run > plot > plot > plot > plot > yesterday
+           G: opinion > msg > msg > msg > msg > msg > couldn > couldn > couldn   |y| 0.54 -> 0.03
+     river H: ren(1.00) > ren(1.00) > ren(0.99) > ren(0.99) > ren(0.98) > ren(0.97) > ren(0.95) > ren(0.94) > ren(0.92)
+           moving: river > river > river > river > creating > creating > creating > indust > comment
+           G: ren > ren > ren > ren > remains > remains > remains > remains > remains   |y| 0.55 -> 0.04
+     bread H: charged(1.00) > charged(1.00) > charged(1.00) > charged(0.99) > push(0.98) > push(0.97) > push(0.96) > push(0.94) > push(0.93)
+           moving: bread > bread > bread > bread > church > church > church > church > rooms
+           G: charged > charged > charged > charged > excell > excell > excell > excell > excell   |y| 0.51 -> 0.03
+      star H: after(1.00) > after(1.00) > after(0.99) > after(0.99) > after(0.98) > after(0.97) > after(0.95) > after(0.94) > after(0.92)
+           moving: star > star > star > star > scan > clear > clear > clear > clear
+           G: after > after > after > sport > sport > sport > sport > countries > countries   |y| 0.49 -> 0.03
+    doctor H: load(1.00) > load(1.00) > load(1.00) > focus(0.99) > focus(0.98) > account(0.97) > program(0.96) > program(0.94) > program(0.92)
+           moving: doctor > doctor > doctor > doctor > dress > dress > synchron > synchron > synchron
+           G: load > load > account > cit > cit > cit > cit > cit > cit   |y| 0.51 -> 0.03
+    garden H: levels(1.00) > levels(1.00) > levels(1.00) > levels(0.99) > levels(0.98) > aren(0.97) > aren(0.96) > aren(0.94) > aren(0.92)
+           moving: garden > garden > garden > garden > garden > philosoph > binary > road > modules
+           G: levels > levels > please > please > please > please > please > please > please   |y| 0.49 -> 0.03
+     train H: consumers(1.00) > password(1.00) > hier(1.00) > hier(0.99) > hier(0.98) > hier(0.97) > hier(0.96) > hier(0.95) > hier(0.93)
+           moving: train > train > train > train > train > calculate > translation > translation > translation
+           G: consumers > password > hier > matching > matching > matching > matching > matching > props   |y| 0.53 -> 0.03

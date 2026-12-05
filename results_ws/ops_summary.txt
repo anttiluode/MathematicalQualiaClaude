@@ -1,0 +1,47 @@
+THINGS vs OPERATIONS   (4026 words; primary measure lap_turn)
+
+category means (median percentile among all words, 0.5 = typical):
+  category           n            lap_turn                warp            drift_SM
+  mental_verb       43      0.0671 (p  84)      0.1418 (p  64)      0.4941 (p  71)
+  physical_verb     40      0.0569 (p  43)      0.1498 (p  74)      0.4180 (p  35)
+  mental_noun       24      0.0613 (p  65)      0.1259 (p  53)      0.4004 (p  27)
+  concrete_noun     52      0.0533 (p  30)      0.1055 (p  20)      0.3742 (p  21)
+  abstract_noun     22      0.0525 (p  25)      0.0995 (p  21)      0.3387 (p  18)
+  question_logic    16      0.0763 (p  82)      0.1490 (p  71)      0.5648 (p  88)
+  modal              9      0.0693 (p  76)      0.1603 (p  79)      0.6116 (p  99)
+  plain_function    27      0.0553 (p  30)      0.1255 (p  35)      0.5984 (p  97)
+  concrete_adj      17      0.0496 (p  16)      0.1260 (p  49)      0.5045 (p  82)
+
+pre-registered contrasts (operation side vs thing side).
+PRIMARY = mental_verb vs physical_verb on lap_turn. Holm-corrected p over the 5 contrasts on
+lap_turn is shown as 'holm'. warp and drift_SM are supporting only (15 tests in all: expect ~1 false hit).
+  mental_verb vs physical_verb  [both verbs]  n=[43, 40]   <== PRIMARY
+    lap_turn  AUC 0.72  perm p 0.0002  holm 0.0006  freq/norm-adjusted +0.86 SD [+0.46,+1.28]  matched: op higher in 72% of 40 pairs
+    warp      AUC 0.41  perm p 0.2588  freq/norm-adjusted -0.03 SD [-0.48,+0.42]  matched: op higher in 48% of 40 pairs
+    drift_SM  AUC 0.73  perm p 0.0004  freq/norm-adjusted +0.66 SD [+0.30,+1.00]  matched: op higher in 75% of 40 pairs
+  mental_noun vs concrete_noun  [both nouns]  n=[24, 52]
+    lap_turn  AUC 0.78  perm p 0.0002  holm 0.0006  freq/norm-adjusted +0.64 SD [+0.32,+1.00]  matched: op higher in 71% of 24 pairs
+    warp      AUC 0.75  perm p 0.0007  freq/norm-adjusted +0.45 SD [+0.14,+0.76]  matched: op higher in 75% of 24 pairs
+    drift_SM  AUC 0.60  perm p 0.1340  freq/norm-adjusted +0.30 SD [-0.00,+0.61]  matched: op higher in 62% of 24 pairs
+  mental_noun vs abstract_noun  [both abstract nouns]  n=[24, 22]
+    lap_turn  AUC 0.81  perm p 0.0006  holm 0.0006  freq/norm-adjusted +0.76 SD [+0.38,+1.13]  matched: op higher in 77% of 22 pairs
+    warp      AUC 0.78  perm p 0.0003  freq/norm-adjusted +0.78 SD [+0.36,+1.17]  matched: op higher in 68% of 22 pairs
+    drift_SM  AUC 0.72  perm p 0.0036  freq/norm-adjusted +0.74 SD [+0.38,+1.08]  matched: op higher in 68% of 22 pairs
+  question_logic vs plain_function  [all function words]  n=[16, 27]
+    lap_turn  AUC 0.91  perm p 0.0001  holm 0.0005  freq/norm-adjusted +1.79 SD [+1.03,+2.63]  matched: op higher in 94% of 16 pairs
+    warp      AUC 0.78  perm p 0.0066  freq/norm-adjusted +0.78 SD [+0.26,+1.31]  matched: op higher in 75% of 16 pairs
+    drift_SM  AUC 0.36  perm p 0.1189  freq/norm-adjusted +0.02 SD [-0.31,+0.32]  matched: op higher in 44% of 16 pairs
+  modal vs plain_function  [all function words]  n=[9, 27]
+    lap_turn  AUC 0.89  perm p 0.0001  holm 0.0005  freq/norm-adjusted +1.18 SD [+0.56,+1.92]  matched: op higher in 89% of 9 pairs
+    warp      AUC 0.84  perm p 0.0029  freq/norm-adjusted +1.27 SD [+0.69,+1.87]  matched: op higher in 78% of 9 pairs
+    drift_SM  AUC 0.60  perm p 0.5812  freq/norm-adjusted +0.14 SD [-0.21,+0.52]  matched: op higher in 78% of 9 pairs
+
+untrained control (same architecture, random weights): AUC of lap_turn per contrast
+  mental_verb vs physical_verb: trained 0.72   random 0.41 (perm p 0.080)
+  mental_noun vs concrete_noun: trained 0.78   random 0.60 (perm p 0.131)
+  mental_noun vs abstract_noun: trained 0.81   random 0.47 (perm p 0.999)
+  question_logic vs plain_function: trained 0.91   random 0.38 (perm p 0.282)
+  modal vs plain_function: trained 0.89   random 0.58 (perm p 0.481)
+
+most turned (all words): how, yang, why, what, using, can, kan, mentioned, cls, pre, which, former, calculate, range, whom, intent, pros, apparently, pro, does, considering, describe, scope, liter, chang, nos, cannot, rout, ensure, due, suppose, belong, tack, analyze, whose, sens, compared, coun, follows, sizeof
+least turned (all words): really, customers, listener, production, crazy, big, customer, components, engine, criminal, one, played, mach, sure, demon, biggest, pow, signal, axis, eat, authority, author, facilities, points, las, porn, illegal, too, hot, funds, demand, device, organization, process, butter, diagn, finished, votes, straight, revenue
