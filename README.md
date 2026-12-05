@@ -12,7 +12,7 @@ The planes that carry the turn repeat across two independent halves of the vocab
 
 **Reading, if it holds:** a model must keep *what it is thinking about* in a rigid frame, so any later circuit can read the same direction. *What it is doing with it* (questioning, calculating, deciding, trusting) is a stage-dependent job that changes from layer to layer. Antti's reading: these words are mental operations, and words are our way into the model's non-verbal stream ("neuralese"). In an animal the same operations run without words; in a model, the J-lens gives them labels.
 
-**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, evening): the pre-registered test passed on Qwen3-1.7B (all three predictions held; untrained control null). The replication in SmolLM2-1.7B kept "things stay put" but FAILED the primary "operations warp" contrast. A band sweep then showed the same depth profile in both models: operations turn in the middle (~0.4–0.6 depth), and the sign flips late. That is exploratory; a blind test on a third family (OLMo-2) is pre-registered below. Not shown to be causal.** Results directly below.
+**What is known and what is not.** Known: layers specialise (Tenney et al., *BERT rediscovers the classical NLP pipeline*, 2019, and much since); attention heads carry vectors that trigger whole operations (function vectors, Todd et al., ICLR 2024); individual heads' computations map onto different cortical regions (Kumar et al., *Nat. Commun.* 15:5523, 2024); psycholinguistic features peak at different depths ([arXiv 2601.03798](https://arxiv.org/abs/2601.03798)). Not found in our search (Dec 5 2026): that, within the J-lens workspace, directions of mental operations deform with depth while directions of things stay rigid. **Status (Dec 5 2026, night): across three model families, "things hold still in the middle, and move near the output" holds. "Mental-operation verbs turn more than physical verbs" passed in Qwen but failed its blind test in OLMo-2 (pre-registered P4). Not shown to be causal.** Results directly below.
 
 ### Result (Qwen3-1.7B, workspace bands 10–12 → 17–19 → 24–26; `results_ws/ops_summary.txt`)
 
@@ -80,6 +80,28 @@ python holonomy.py --model allenai/OLMo-2-0425-1B --out results_olmo
 python sweep.py --model allenai/OLMo-2-0425-1B --jdir results_olmo
 python depth_profile.py results:Qwen3-1.7B:28 results_smol:SmolLM2-1.7B:24 results_olmo:OLMo-2-1B:16 results_random:Qwen-random:28
 ```
+
+### Blind test on OLMo-2-1B (third family): P4 FAILED, P5 passed in part
+
+Scored exactly as written above (`results_olmo/sweep.csv`; 30 loops, because OLMo-2-1B has only 16 layers):
+
+| prediction | criterion | OLMo-2-1B | verdict |
+|---|---|---|---|
+| P4 middle | mental-verb AUC, starts at 0.4–0.6 depth, > 0.58 | **0.52** (7 loops) | **FAIL** |
+| P4 early | starts below 0.25, < 0.5 | 0.38 (10 loops) | pass |
+| P4 late | starts above 0.7, < 0.5 | no loops start that late in 16 layers | untestable |
+| P5 peak | mental vs concrete nouns, peak in 0.3–0.6, > 0.6 | **0.78** (at 0.56) | pass |
+| P5 late | starts above 0.7, < 0.4 | none; the last point (0.69) is 0.38 | untestable (trend consistent) |
+
+The shape is present in OLMo (verbs: 0.36 early, rising to 0.66 at 0.56, falling to 0.35 at 0.69), but the middle window is weaker and later than predicted, and P4 fails by its own criterion.
+
+**What three model families support** (Qwen3, SmolLM2, OLMo-2; untrained control flat):
+1. **In the middle of the model, concrete things hold still.** Mental nouns turn more than concrete nouns at mid-depth in all three (peaks 0.74 / 0.89 / 0.78). Near the output this reverses in the two models deep enough to test it (down to 0.05–0.2).
+2. **Early in the model, physical verbs turn more than mental verbs** in all three (0.33 / 0.43 / 0.38).
+3. **Mid-depth, mental verbs turn more than physical verbs:** strong in Qwen (0.72), moderate in SmolLM2 (0.64), weak in OLMo (0.52 in the pre-registered window). **Not established across families.**
+4. Question words vs plain function words: Qwen only.
+
+**Known-adjacent:** late layers prepare concrete next-token content (logit-lens and tuned-lens results), which fits concrete words moving near the output. Claim 1 adds that, inside the middle J-space, concrete things are the *still* part of the frame across three families, and that the stillness reverses near the output.
 
 **Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
 
