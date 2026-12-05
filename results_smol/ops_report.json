@@ -1,0 +1,824 @@
+{
+ "trained": {
+  "categories": {
+   "mental_verb": {
+    "n": 43,
+    "words": [
+     "know",
+     "learn",
+     "understand",
+     "plan",
+     "mean",
+     "think",
+     "consider",
+     "expect",
+     "reason",
+     "believe",
+     "remember",
+     "predict",
+     "determine",
+     "agree",
+     "choose",
+     "explain",
+     "trust",
+     "figure",
+     "imagine",
+     "interpret",
+     "wonder",
+     "notice",
+     "recognize",
+     "solve",
+     "decide",
+     "analyze",
+     "evaluate",
+     "forget",
+     "compare",
+     "guess",
+     "prove",
+     "doubt",
+     "realize",
+     "estimate",
+     "calculate",
+     "assume",
+     "judge",
+     "compute",
+     "conclude",
+     "infer",
+     "intend",
+     "suppose",
+     "verify"
+    ],
+    "lap_turn": {
+     "mean": 0.09751625581395348,
+     "sem": 0.0023923696341281724,
+     "median_pct": 0.4797465208747515
+    },
+    "warp": {
+     "mean": 0.20378968217054264,
+     "sem": 0.00690041959117975,
+     "median_pct": 0.6112077534791253
+    },
+    "drift_SM": {
+     "mean": 0.6473902558139536,
+     "sem": 0.010260443186902973,
+     "median_pct": 0.6298459244532804
+    }
+   },
+   "physical_verb": {
+    "n": 40,
+    "words": [
+     "build",
+     "sit",
+     "open",
+     "stand",
+     "run",
+     "sing",
+     "dig",
+     "hold",
+     "cut",
+     "fall",
+     "break",
+     "close",
+     "sleep",
+     "eat",
+     "carry",
+     "burn",
+     "walk",
+     "cook",
+     "drive",
+     "push",
+     "hit",
+     "drop",
+     "wear",
+     "drink",
+     "catch",
+     "pull",
+     "fly",
+     "dance",
+     "swim",
+     "jump",
+     "paint",
+     "climb",
+     "grab",
+     "kick",
+     "lift",
+     "pour",
+     "ride",
+     "shake",
+     "throw",
+     "wash"
+    ],
+    "lap_turn": {
+     "mean": 0.09542275,
+     "sem": 0.0019566548101127854,
+     "median_pct": 0.3426938369781312
+    },
+    "warp": {
+     "mean": 0.19177961666666668,
+     "sem": 0.007533504182451937,
+     "median_pct": 0.4884443339960238
+    },
+    "drift_SM": {
+     "mean": 0.5782263750000001,
+     "sem": 0.01457722183874072,
+     "median_pct": 0.29845924453280315
+    }
+   },
+   "mental_noun": {
+    "n": 24,
+    "words": [
+     "problem",
+     "concept",
+     "mind",
+     "question",
+     "knowledge",
+     "thought",
+     "idea",
+     "meaning",
+     "sense",
+     "attention",
+     "answer",
+     "decision",
+     "theory",
+     "belief",
+     "purpose",
+     "memory",
+     "solution",
+     "choice",
+     "argument",
+     "opinion",
+     "proof",
+     "intention",
+     "judgment",
+     "logic"
+    ],
+    "lap_turn": {
+     "mean": 0.10437695833333334,
+     "sem": 0.002705305311430239,
+     "median_pct": 0.6109592445328031
+    },
+    "warp": {
+     "mean": 0.20529062499999998,
+     "sem": 0.008832028016464181,
+     "median_pct": 0.514537773359841
+    },
+    "drift_SM": {
+     "mean": 0.61877025,
+     "sem": 0.014595716144768157,
+     "median_pct": 0.47813121272365805
+    }
+   },
+   "concrete_noun": {
+    "n": 52,
+    "words": [
+     "water",
+     "car",
+     "hand",
+     "head",
+     "book",
+     "paper",
+     "house",
+     "sun",
+     "cat",
+     "fish",
+     "dog",
+     "fire",
+     "earth",
+     "wood",
+     "tree",
+     "table",
+     "eye",
+     "road",
+     "device",
+     "egg",
+     "box",
+     "rock",
+     "king",
+     "gold",
+     "glass",
+     "train",
+     "bed",
+     "garden",
+     "river",
+     "iron",
+     "milk",
+     "star",
+     "sand",
+     "rain",
+     "salt",
+     "phone",
+     "ship",
+     "bird",
+     "stone",
+     "window",
+     "snow",
+     "horse",
+     "door",
+     "mountain",
+     "moon",
+     "bread",
+     "butter",
+     "apple",
+     "chair",
+     "coat",
+     "flower",
+     "shoe"
+    ],
+    "lap_turn": {
+     "mean": 0.08649759615384614,
+     "sem": 0.0015516867304683477,
+     "median_pct": 0.15680914512922467
+    },
+    "warp": {
+     "mean": 0.14965389102564103,
+     "sem": 0.004824933428535864,
+     "median_pct": 0.1750745526838966
+    },
+    "drift_SM": {
+     "mean": 0.5182897307692308,
+     "sem": 0.00992082735566663,
+     "median_pct": 0.16786779324055667
+    }
+   },
+   "abstract_noun": {
+    "n": 22,
+    "words": [
+     "time",
+     "health",
+     "power",
+     "energy",
+     "history",
+     "law",
+     "value",
+     "government",
+     "war",
+     "population",
+     "quality",
+     "market",
+     "rights",
+     "money",
+     "culture",
+     "industry",
+     "policy",
+     "rule",
+     "peace",
+     "economy",
+     "price",
+     "freedom"
+    ],
+    "lap_turn": {
+     "mean": 0.09561604545454547,
+     "sem": 0.0025118814558520055,
+     "median_pct": 0.43402087475149104
+    },
+    "warp": {
+     "mean": 0.17591228787878788,
+     "sem": 0.005896182298769204,
+     "median_pct": 0.4101640159045726
+    },
+    "drift_SM": {
+     "mean": 0.5931476818181818,
+     "sem": 0.01164656583200741,
+     "median_pct": 0.3505218687872763
+    }
+   },
+   "question_logic": {
+    "n": 16,
+    "words": [
+     "which",
+     "who",
+     "how",
+     "when",
+     "what",
+     "where",
+     "because",
+     "since",
+     "why",
+     "whether",
+     "thus",
+     "therefore",
+     "although",
+     "whom",
+     "unless",
+     "hence"
+    ],
+    "lap_turn": {
+     "mean": 0.1017915625,
+     "sem": 0.004055882373526241,
+     "median_pct": 0.5465954274353877
+    },
+    "warp": {
+     "mean": 0.20144597916666668,
+     "sem": 0.0065304244559645334,
+     "median_pct": 0.5895874751491054
+    },
+    "drift_SM": {
+     "mean": 0.6965259375,
+     "sem": 0.01564403215698121,
+     "median_pct": 0.823061630218688
+    }
+   },
+   "modal": {
+    "n": 9,
+    "words": [
+     "can",
+     "will",
+     "may",
+     "would",
+     "could",
+     "should",
+     "might",
+     "must",
+     "shall"
+    ],
+    "lap_turn": {
+     "mean": 0.10177599999999999,
+     "sem": 0.004420118134279632,
+     "median_pct": 0.4389910536779324
+    },
+    "warp": {
+     "mean": 0.20444440740740744,
+     "sem": 0.02029249286779507,
+     "median_pct": 0.7635437375745527
+    },
+    "drift_SM": {
+     "mean": 0.624954,
+     "sem": 0.023903903637504716,
+     "median_pct": 0.4024602385685885
+    }
+   },
+   "plain_function": {
+    "n": 27,
+    "words": [
+     "the",
+     "and",
+     "for",
+     "that",
+     "with",
+     "from",
+     "not",
+     "this",
+     "all",
+     "about",
+     "but",
+     "also",
+     "into",
+     "these",
+     "some",
+     "under",
+     "over",
+     "through",
+     "only",
+     "between",
+     "just",
+     "those",
+     "after",
+     "very",
+     "before",
+     "upon",
+     "onto"
+    ],
+    "lap_turn": {
+     "mean": 0.10185518518518519,
+     "sem": 0.0033118353218425903,
+     "median_pct": 0.5157803180914513
+    },
+    "warp": {
+     "mean": 0.18246065432098765,
+     "sem": 0.009374461131663146,
+     "median_pct": 0.42706262425447317
+    },
+    "drift_SM": {
+     "mean": 0.733684148148148,
+     "sem": 0.016336056246091222,
+     "median_pct": 0.8994781312127237
+    }
+   },
+   "concrete_adj": {
+    "n": 17,
+    "words": [
+     "small",
+     "hard",
+     "big",
+     "soft",
+     "red",
+     "white",
+     "black",
+     "green",
+     "hot",
+     "dry",
+     "cold",
+     "blue",
+     "heavy",
+     "round",
+     "yellow",
+     "wet",
+     "tall"
+    ],
+    "lap_turn": {
+     "mean": 0.08256682352941176,
+     "sem": 0.002722749465549,
+     "median_pct": 0.1161779324055666
+    },
+    "warp": {
+     "mean": 0.15791188235294118,
+     "sem": 0.005818234612501136,
+     "median_pct": 0.21334493041749503
+    },
+    "drift_SM": {
+     "mean": 0.6199342352941177,
+     "sem": 0.015699946935429112,
+     "median_pct": 0.4442097415506958
+    }
+   }
+  },
+  "contrasts": [
+   {
+    "op": "mental_verb",
+    "thing": "physical_verb",
+    "held_equal": "both verbs",
+    "n": [
+     43,
+     40
+    ],
+    "lap_turn": {
+     "AUC": 0.561046511627907,
+     "perm_p": 0.5084491550844915,
+     "adj_diff_sd": 0.25392036049797795,
+     "adj_ci": [
+      -0.18166194858180285,
+      0.6639374612240786
+     ],
+     "matched": {
+      "n_pairs": 40,
+      "mean_diff": 0.0009402249999999991,
+      "frac_op_higher": 0.525
+     },
+     "holm_p": 1.0
+    },
+    "warp": {
+     "AUC": 0.575,
+     "perm_p": 0.2516748325167483,
+     "adj_diff_sd": 0.45545577060623005,
+     "adj_ci": [
+      -0.0075819425588935325,
+      0.9107688934172776
+     ],
+     "matched": {
+      "n_pairs": 40,
+      "mean_diff": 0.009150016666666672,
+      "frac_op_higher": 0.55
+     }
+    },
+    "drift_SM": {
+     "AUC": 0.7296511627906976,
+     "perm_p": 0.00039996000399960006,
+     "adj_diff_sd": 0.6935101193742651,
+     "adj_ci": [
+      0.33176581147917505,
+      1.0689709400109928
+     ],
+     "matched": {
+      "n_pairs": 40,
+      "mean_diff": 0.064233925,
+      "frac_op_higher": 0.7
+     }
+    }
+   },
+   {
+    "op": "mental_noun",
+    "thing": "concrete_noun",
+    "held_equal": "both nouns",
+    "n": [
+     24,
+     52
+    ],
+    "lap_turn": {
+     "AUC": 0.8509615384615384,
+     "perm_p": 9.999000099990002e-05,
+     "adj_diff_sd": 1.127308883579393,
+     "adj_ci": [
+      0.7487124323856883,
+      1.5307714704912652
+     ],
+     "matched": {
+      "n_pairs": 24,
+      "mean_diff": 0.018013583333333333,
+      "frac_op_higher": 0.875
+     },
+     "holm_p": 0.0004999500049995
+    },
+    "warp": {
+     "AUC": 0.8766025641025641,
+     "perm_p": 9.999000099990002e-05,
+     "adj_diff_sd": 1.0777650286620244,
+     "adj_ci": [
+      0.643798440872208,
+      1.536964870373994
+     ],
+     "matched": {
+      "n_pairs": 24,
+      "mean_diff": 0.05572638888888889,
+      "frac_op_higher": 0.7916666666666666
+     }
+    },
+    "drift_SM": {
+     "AUC": 0.8557692307692307,
+     "perm_p": 9.999000099990002e-05,
+     "adj_diff_sd": 0.9891884112676346,
+     "adj_ci": [
+      0.6501220183472095,
+      1.361848536700517
+     ],
+     "matched": {
+      "n_pairs": 24,
+      "mean_diff": 0.10257320833333333,
+      "frac_op_higher": 0.9166666666666666
+     }
+    }
+   },
+   {
+    "op": "mental_noun",
+    "thing": "abstract_noun",
+    "held_equal": "both abstract nouns",
+    "n": [
+     24,
+     22
+    ],
+    "lap_turn": {
+     "AUC": 0.6685606060606061,
+     "perm_p": 0.025697430256974303,
+     "adj_diff_sd": 0.5093777535120416,
+     "adj_ci": [
+      0.01390349457273977,
+      1.0008617811125704
+     ],
+     "matched": {
+      "n_pairs": 22,
+      "mean_diff": 0.009518954545454547,
+      "frac_op_higher": 0.6363636363636364
+     },
+     "holm_p": 0.10278972102789721
+    },
+    "warp": {
+     "AUC": 0.6988636363636364,
+     "perm_p": 0.009499050094990502,
+     "adj_diff_sd": 0.5983209590262288,
+     "adj_ci": [
+      0.13817242749815037,
+      1.1425194227982332
+     ],
+     "matched": {
+      "n_pairs": 22,
+      "mean_diff": 0.03185210606060606,
+      "frac_op_higher": 0.7727272727272727
+     }
+    },
+    "drift_SM": {
+     "AUC": 0.6022727272727273,
+     "perm_p": 0.1892810718928107,
+     "adj_diff_sd": 0.31849134003888874,
+     "adj_ci": [
+      -0.04290264437735834,
+      0.6771471671925628
+     ],
+     "matched": {
+      "n_pairs": 22,
+      "mean_diff": 0.026943500000000006,
+      "frac_op_higher": 0.5454545454545454
+     }
+    }
+   },
+   {
+    "op": "question_logic",
+    "thing": "plain_function",
+    "held_equal": "all function words",
+    "n": [
+     16,
+     27
+    ],
+    "lap_turn": {
+     "AUC": 0.5185185185185185,
+     "perm_p": 0.9901009899010099,
+     "adj_diff_sd": -0.2386000905677409,
+     "adj_ci": [
+      -0.9524864849082189,
+      0.47926520299943975
+     ],
+     "matched": {
+      "n_pairs": 16,
+      "mean_diff": 0.001627187500000002,
+      "frac_op_higher": 0.5625
+     },
+     "holm_p": 1.0
+    },
+    "warp": {
+     "AUC": 0.7199074074074074,
+     "perm_p": 0.1723827617238276,
+     "adj_diff_sd": 0.16473937993595944,
+     "adj_ci": [
+      -0.38866922280473193,
+      0.7230699559423938
+     ],
+     "matched": {
+      "n_pairs": 16,
+      "mean_diff": 0.010626916666666673,
+      "frac_op_higher": 0.6875
+     }
+    },
+    "drift_SM": {
+     "AUC": 0.34953703703703703,
+     "perm_p": 0.143985601439856,
+     "adj_diff_sd": -0.25546219896397404,
+     "adj_ci": [
+      -0.7445217306189522,
+      0.24870001953138143
+     ],
+     "matched": {
+      "n_pairs": 16,
+      "mean_diff": 0.0018801250000000276,
+      "frac_op_higher": 0.5
+     }
+    }
+   },
+   {
+    "op": "modal",
+    "thing": "plain_function",
+    "held_equal": "all function words",
+    "n": [
+     9,
+     27
+    ],
+    "lap_turn": {
+     "AUC": 0.5267489711934157,
+     "perm_p": 0.9904009599040096,
+     "adj_diff_sd": -0.05432087089515092,
+     "adj_ci": [
+      -0.7952786842031939,
+      0.7094733432982483
+     ],
+     "matched": {
+      "n_pairs": 9,
+      "mean_diff": 0.0014025555555555566,
+      "frac_op_higher": 0.5555555555555556
+     },
+     "holm_p": 1.0
+    },
+    "warp": {
+     "AUC": 0.6337448559670782,
+     "perm_p": 0.30256974302569745,
+     "adj_diff_sd": 0.44580400526523845,
+     "adj_ci": [
+      -0.403824894927814,
+      1.3603576120387808
+     ],
+     "matched": {
+      "n_pairs": 9,
+      "mean_diff": 0.007220259259259269,
+      "frac_op_higher": 0.5555555555555556
+     }
+    },
+    "drift_SM": {
+     "AUC": 0.1728395061728395,
+     "perm_p": 0.0015998400159984002,
+     "adj_diff_sd": -1.058289367022928,
+     "adj_ci": [
+      -1.693390587506102,
+      -0.41394921514189487
+     ],
+     "matched": {
+      "n_pairs": 9,
+      "mean_diff": -0.09339955555555551,
+      "frac_op_higher": 0.1111111111111111
+     }
+    }
+   }
+  ],
+  "N": 4024,
+  "most_turned": [
+   "consid",
+   "occasion",
+   "upon",
+   "furn",
+   "hyp",
+   "insp",
+   "persons",
+   "toler",
+   "chief",
+   "dut",
+   "articles",
+   "latter",
+   "employ",
+   "supp",
+   "mamm",
+   "employed",
+   "considerable",
+   "oblig",
+   "chapter",
+   "remov",
+   "divers",
+   "ordinary",
+   "doct",
+   "evol",
+   "twenty",
+   "formal",
+   "merely",
+   "rank",
+   "abs",
+   "employment",
+   "despite",
+   "manufact",
+   "direct",
+   "pron",
+   "ord",
+   "division",
+   "disturb",
+   "relations",
+   "pre",
+   "meters",
+   "met",
+   "purch",
+   "profess",
+   "common",
+   "econom",
+   "advance",
+   "fairly",
+   "thereby",
+   "inner",
+   "article",
+   "clos",
+   "thanks",
+   "essay",
+   "greatly",
+   "meant",
+   "later",
+   "pred",
+   "aud",
+   "hab",
+   "instru"
+  ],
+  "least_turned": [
+   "talking",
+   "let",
+   "meat",
+   "came",
+   "looking",
+   "school",
+   "subsequent",
+   "something",
+   "mother",
+   "wonder",
+   "specified",
+   "ask",
+   "looked",
+   "util",
+   "shed",
+   "sure",
+   "talk",
+   "books",
+   "sick",
+   "get",
+   "pressure",
+   "looks",
+   "turns",
+   "trees",
+   "people",
+   "drugs",
+   "enabling",
+   "girl",
+   "indicates",
+   "miss",
+   "gone",
+   "hope",
+   "thing",
+   "introdu",
+   "observations",
+   "fat",
+   "resources",
+   "observed",
+   "evalu",
+   "seeing",
+   "went",
+   "makes",
+   "too",
+   "hus",
+   "dogs",
+   "goes",
+   "birds",
+   "things",
+   "manif",
+   "rules",
+   "extended",
+   "think",
+   "stories",
+   "words",
+   "positions",
+   "str",
+   "indicate",
+   "blood",
+   "road",
+   "resource"
+  ]
+ },
+ "random": null
+}

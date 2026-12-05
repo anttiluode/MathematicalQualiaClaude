@@ -1,0 +1,73 @@
+HOLONOMY OF THE S -> W -> M -> S LOOP   (SmolLM2-1.7B, 4024 words, k=128)
+bands: {'S': [8, 9, 10], 'W': [14, 15, 16], 'M': [20, 21, 22]}
+
+edges (held-out cosine after rotation, det, mean turn):
+  S->W: cos 0.859  det +1  turn 0.379 rad   | mirror forbidden: cos 0.8593, mirror gain +0.0000, better for 0% of held-out words
+  W->M: cos 0.875  det +1  turn 0.334 rad   | mirror forbidden: cos 0.8751, mirror gain +0.0000, better for 0% of held-out words
+  M->S: cos 0.677  det +1  turn 0.633 rad   | mirror forbidden: cos 0.6774, mirror gain +0.0000, better for 0% of held-out words
+  shuffled-null edge cos: 0.003
+
+H: Wilson loop tr(H)/k = 0.9874   (1 = loop closes; null -0.0003 +- 0.0063)
+   det +1   top angles/lap: 0.718, 0.476, 0.394, 0.351, 0.288, 0.253, 0.230, 0.212
+split-half: Wilson 0.9803 / 0.9846, top-plane overlap 0.400 (random 0.062), top-8 angle rel. diff 0.177
+
+G (stretch kept): stretch fraction 0.528
+  mode theta 0.282 rad/lap  rho 0.020  pitch -13.88
+  mode theta 0.108 rad/lap  rho 0.032  pitch -31.831
+  mode theta 0.023 rad/lap  rho 0.540  pitch -26.377
+  mode theta 0.022 rad/lap  rho 0.570  pitch -25.545
+  mode theta 0.020 rad/lap  rho 0.508  pitch -33.233
+  mode theta 0.015 rad/lap  rho 0.311  pitch -80.177
+  mode theta 0.013 rad/lap  rho 0.398  pitch -70.563
+  mode theta 0.012 rad/lap  rho 0.472  pitch -65.099
+
+rotation planes of H (largest angle first) and the words living in them:
+  theta 0.718: chapter, hyp, later, hum, const, body, sight, inner, theme, astron, store, daughter
+  theta 0.476: san, manufact, pros, formal, stat, public, exactly, host, proof, await, spent, standards
+  theta 0.394: tou, grad, oral, ant, chapter, exam, degrees, symbol, download, styles, special, rhy
+  theta 0.351: dict, pron, discovered, tou, staff, hyp, tot, edge, their, invent, electro, otherwise
+  theta 0.288: definition, marg, minor, cir, abandon, concerned, inhib, dom, abs, accept, fix, mode
+  theta 0.253: insp, dut, err, consid, persons, remov, pre, host, divers, furn, instru, mamm
+
+CENTRE (most energy in the top planes): tou, hyp, pron, dict, chapter, later, edge, poll, discovered, invent, their, staff, tot, otherwise, treated, oral, arrived, hunt, grad, san, inner, hum, private, ban, const
+STILL  (least energy in the top planes): sal, potential, crops, earth, pregnancy, hop, feeling, didn, patient, dogs, wonder, filter, pollution, occur, doesn, potentially, indicates, speed, dog, century, dra, des, rat, composition, technology
+MOST TURNED by one lap: consid(0.16), occasion(0.15), upon(0.15), furn(0.15), hyp(0.15), insp(0.15), persons(0.15), toler(0.15), chief(0.15), dut(0.15), articles(0.14), latter(0.14), employ(0.14), supp(0.14), mamm(0.14), employed(0.14), considerable(0.14), oblig(0.14), chapter(0.14), remov(0.14)
+
+walks, every 3rd lap. H: nearest OTHER word to the whole vector (cos to start);
+moving: nearest word by the part in the top planes only; G: with stretch (|y|).
+       dog H: dogs(1.00) > dogs(0.98) > dogs(0.91) > dogs(0.83) > dogs(0.73) > dogs(0.65) > dogs(0.58) > she(0.53) > she(0.48)
+           moving: dog > stroke > prob > benefit > grant > moist > ele > died > certainly
+           G: dogs > dro > man > man > man > black > black > brown > brown   |y| 0.42 -> 0.11
+     water H: waters(1.00) > waters(0.98) > waters(0.92) > waters(0.84) > waters(0.75) > sand(0.68) > sand(0.61) > sand(0.55) > salt(0.50)
+           moving: water > expert > expectations > air > proport > income > leave > questions > makes
+           G: waters > salt > salt > wet > brown > brown > brown > brown > brown   |y| 0.43 -> 0.09
+     music H: song(1.00) > song(0.98) > song(0.93) > song(0.85) > song(0.77) > song(0.68) > play(0.60) > play(0.52) > girl(0.45)
+           moving: music > took > shoe > results > all > motion > fewer > idea > fig
+           G: song > song > song > song > girl > girl > girl > girl > girl   |y| 0.46 -> 0.07
+      king H: rob(1.00) > rob(0.97) > life(0.90) > grown(0.81) > grown(0.71) > grown(0.62) > grown(0.53) > girl(0.45) > chick(0.38)
+           moving: king > bank > garden > improve > fine > iss > reached > outl > most
+           G: rob > rob > rob > rob > rob > brown > brown > brown > brown   |y| 0.35 -> 0.10
+       red H: yellow(1.00) > yellow(0.98) > yellow(0.92) > yellow(0.84) > yellow(0.75) > turned(0.66) > turned(0.57) > turned(0.50) > behind(0.44)
+           moving: red > dog > alle > prob > operate > grant > moist > joined > died
+           G: yellow > black > black > black > black > black > black > black > black   |y| 0.44 -> 0.14
+       run H: ran(1.00) > ran(0.96) > ran(0.85) > ran(0.70) > ran(0.52) > kept(0.37) > could(0.24) > could(0.15) > could(0.12)
+           moving: run > reality > yellow > ord > involving > respond > this > rein > twice
+           G: ran > out > out > out > out > out > out > last > last   |y| 0.39 -> 0.09
+     river H: rivers(1.00) > rivers(0.96) > rivers(0.86) > rivers(0.72) > waters(0.59) > waters(0.47) > flood(0.37) > fish(0.30) > stake(0.24)
+           moving: river > events > alongside > exposed > workers > show > shift > wisdom > pregn
+           G: rivers > rivers > rivers > rivers > rain > blue > blue > blue > brown   |y| 0.48 -> 0.06
+     bread H: flour(1.00) > flour(0.97) > flour(0.90) > flour(0.81) > flour(0.70) > flour(0.60) > flour(0.52) > cup(0.44) > cup(0.38)
+           moving: bread > formed > radio > hyper > tack > sound > distribution > input > equality
+           G: flour > milk > sweet > brown > brown > brown > brown > brown > brown   |y| 0.39 -> 0.09
+      star H: stars(1.00) > stars(0.97) > stars(0.90) > stars(0.83) > red(0.75) > red(0.68) > like(0.62) > like(0.57) > like(0.54)
+           moving: star > questions > vessels > mentioned > era > doc > describe > anxiety > surfaces
+           G: stars > stars > brown > brown > brown > brown > brown > brown > brown   |y| 0.37 -> 0.13
+    doctor H: doctors(1.00) > doctors(0.97) > doctors(0.90) > doctors(0.82) > doctors(0.74) > doctors(0.66) > doctors(0.58) > school(0.51) > school(0.48)
+           moving: doctor > index > visual > fem > software > satisf > friends > maybe > state
+           G: doctors > doctors > doctors > talk > talk > talk > talk > talk > talk   |y| 0.43 -> 0.08
+    garden H: flower(1.00) > flower(0.98) > flower(0.92) > flower(0.84) > village(0.74) > children(0.65) > children(0.57) > farm(0.49) > farm(0.42)
+           moving: garden > those > providers > authent > noticed > list > surprising > json > fore
+           G: flower > sweet > sweet > sweet > sun > brown > brown > brown > brown   |y| 0.38 -> 0.08
+     train H: cars(1.00) > cars(0.97) > ride(0.88) > ride(0.77) > cars(0.66) > runs(0.57) > runs(0.48) > runs(0.40) > walk(0.34)
+           moving: train > desert > ext > efficiency > light > behind > order > enabling > balance
+           G: cars > track > track > track > push > pop > pop > pop > pop   |y| 0.31 -> 0.05

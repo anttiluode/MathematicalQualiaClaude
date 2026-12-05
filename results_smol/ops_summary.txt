@@ -1,0 +1,40 @@
+THINGS vs OPERATIONS   (4024 words; primary measure lap_turn)
+
+category means (median percentile among all words, 0.5 = typical):
+  category           n            lap_turn                warp            drift_SM
+  mental_verb       43      0.0975 (p  48)      0.2038 (p  61)      0.6474 (p  63)
+  physical_verb     40      0.0954 (p  34)      0.1918 (p  49)      0.5782 (p  30)
+  mental_noun       24      0.1044 (p  61)      0.2053 (p  51)      0.6188 (p  48)
+  concrete_noun     52      0.0865 (p  16)      0.1497 (p  18)      0.5183 (p  17)
+  abstract_noun     22      0.0956 (p  43)      0.1759 (p  41)      0.5931 (p  35)
+  question_logic    16      0.1018 (p  55)      0.2014 (p  59)      0.6965 (p  82)
+  modal              9      0.1018 (p  44)      0.2044 (p  76)      0.6250 (p  40)
+  plain_function    27      0.1019 (p  52)      0.1825 (p  43)      0.7337 (p  90)
+  concrete_adj      17      0.0826 (p  12)      0.1579 (p  21)      0.6199 (p  44)
+
+pre-registered contrasts (operation side vs thing side).
+PRIMARY = mental_verb vs physical_verb on lap_turn. Holm-corrected p over the 5 contrasts on
+lap_turn is shown as 'holm'. warp and drift_SM are supporting only (15 tests in all: expect ~1 false hit).
+  mental_verb vs physical_verb  [both verbs]  n=[43, 40]   <== PRIMARY
+    lap_turn  AUC 0.56  perm p 0.5084  holm 1.0000  freq/norm-adjusted +0.25 SD [-0.18,+0.66]  matched: op higher in 52% of 40 pairs
+    warp      AUC 0.57  perm p 0.2517  freq/norm-adjusted +0.46 SD [-0.01,+0.91]  matched: op higher in 55% of 40 pairs
+    drift_SM  AUC 0.73  perm p 0.0004  freq/norm-adjusted +0.69 SD [+0.33,+1.07]  matched: op higher in 70% of 40 pairs
+  mental_noun vs concrete_noun  [both nouns]  n=[24, 52]
+    lap_turn  AUC 0.85  perm p 0.0001  holm 0.0005  freq/norm-adjusted +1.13 SD [+0.75,+1.53]  matched: op higher in 88% of 24 pairs
+    warp      AUC 0.88  perm p 0.0001  freq/norm-adjusted +1.08 SD [+0.64,+1.54]  matched: op higher in 79% of 24 pairs
+    drift_SM  AUC 0.86  perm p 0.0001  freq/norm-adjusted +0.99 SD [+0.65,+1.36]  matched: op higher in 92% of 24 pairs
+  mental_noun vs abstract_noun  [both abstract nouns]  n=[24, 22]
+    lap_turn  AUC 0.67  perm p 0.0257  holm 0.1028  freq/norm-adjusted +0.51 SD [+0.01,+1.00]  matched: op higher in 64% of 22 pairs
+    warp      AUC 0.70  perm p 0.0095  freq/norm-adjusted +0.60 SD [+0.14,+1.14]  matched: op higher in 77% of 22 pairs
+    drift_SM  AUC 0.60  perm p 0.1893  freq/norm-adjusted +0.32 SD [-0.04,+0.68]  matched: op higher in 55% of 22 pairs
+  question_logic vs plain_function  [all function words]  n=[16, 27]
+    lap_turn  AUC 0.52  perm p 0.9901  holm 1.0000  freq/norm-adjusted -0.24 SD [-0.95,+0.48]  matched: op higher in 56% of 16 pairs
+    warp      AUC 0.72  perm p 0.1724  freq/norm-adjusted +0.16 SD [-0.39,+0.72]  matched: op higher in 69% of 16 pairs
+    drift_SM  AUC 0.35  perm p 0.1440  freq/norm-adjusted -0.26 SD [-0.74,+0.25]  matched: op higher in 50% of 16 pairs
+  modal vs plain_function  [all function words]  n=[9, 27]
+    lap_turn  AUC 0.53  perm p 0.9904  holm 1.0000  freq/norm-adjusted -0.05 SD [-0.80,+0.71]  matched: op higher in 56% of 9 pairs
+    warp      AUC 0.63  perm p 0.3026  freq/norm-adjusted +0.45 SD [-0.40,+1.36]  matched: op higher in 56% of 9 pairs
+    drift_SM  AUC 0.17  perm p 0.0016  freq/norm-adjusted -1.06 SD [-1.69,-0.41]  matched: op higher in 11% of 9 pairs
+
+most turned (all words): consid, occasion, upon, furn, hyp, insp, persons, toler, chief, dut, articles, latter, employ, supp, mamm, employed, considerable, oblig, chapter, remov, divers, ordinary, doct, evol, twenty, formal, merely, rank, abs, employment, despite, manufact, direct, pron, ord, division, disturb, relations, pre, meters
+least turned (all words): talking, let, meat, came, looking, school, subsequent, something, mother, wonder, specified, ask, looked, util, shed, sure, talk, books, sick, get, pressure, looks, turns, trees, people, drugs, enabling, girl, indicates, miss, gone, hope, thing, introdu, observations, fat, resources, observed, evalu, seeing
