@@ -115,3 +115,30 @@ Files: `results/` (trained), `results_random/` (same architecture, untrained wei
 **Closed loop (`loop.py`): a stable 3-cycle, not the holonomy.** Left to run, the loop locks onto an exact period-3 orbit by lap 2 and repeats it to three decimals for 28 laps: `.` → ` I` → `'m` → `.` … So the thought circulates, at 2π/3 per lap. But a period-3 orbit shows ≈2.09 rad of phase in *any* plane, so the 1.92 vs 1.96 match in plane 0 is not evidence. The recurrent Jacobian says the same: perturbations in H's planes keep only 3–4% of their response in those planes, with |λ| ≈ 0.01. **H's planes are not this loop's dynamical planes.** Closing the loop through the vocabulary (the mouth) produced speech to itself, not a non-verbal turn. That is Gurnee et al.'s p. 56 point, reproduced. Sol's direct hidden→early-layer loop got a damped 2.6°. Neither way of closing the loop follows the geometry.
 
 Verdict: the geometry is real and learned (H, the stretch, probably the mirror). The prediction "the closed loop turns by H's angles" failed under both ways of closing tried so far.
+
+## Second run: the loop inside the workspace only (bands 10–12 → 17–19 → 24–26), and the close of this line
+
+Prompted by Neon's audit: the first run's S band (layers 3–6) sits in the pre-workspace region where Gurnee et al. find the J-lens reads poorly.
+
+| | full loop (S = 3–6) | workspace only | random weights |
+|---|---|---|---|
+| Wilson loop tr(H)/k | 0.898 | **0.9968** | 0.9994 |
+| largest turn per lap | 1.96 rad + a flip | **0.29 rad** | 0.07 rad |
+| motor→sensory edge det | −1 | **+1** (mirror gain 0.0000 on every edge) | +1 |
+| split-half top-plane overlap (chance 0.06) | 0.22 | **0.47** | 0.10 |
+
+* **Retracted: the mirror.** Once the pre-workspace band is out of the loop, every edge is a proper rotation, and forbidding a reflection costs nothing (0.0000). The det −1 came from the poorly read early band. It has nothing to do with the mouse's sensory|motor mirror.
+* **Most of the first run's turning came from that early band.** Inside the workspace the loop nearly closes, about 4× the random-weight turn instead of 25×.
+* **What survives is small but reproducible and meaningful.** The residual turn inside the workspace has the most stable planes of any run (split-half overlap 0.47 against 0.06 chance). Who lives in them:
+  * turning: `how, why, what, can, understand, calculate, decide, considering, apparently, does, which, rather, follows, according, trust, exactly`
+  * still: `lights, device, king, earth, beauty, story, butter, bird, color, company, customer, treatment`
+
+  Inside the workspace, the meaning-frame stays rigid for *things* and warps with depth for *operations*: question words, reasoning words, words of judging and deciding. The plain reading is that a concrete noun means the same thing at layer 11 and at layer 25, while "how", "why" and "calculate" do a different job at different depths. Content-vs-function-word differences across depth are known in general; this is one specific geometric measure of it.
+* Workspace walks stay in clean association neighbourhoods: doctor → hospital → cancer → baby, night → sleep → dark, garden → plants → house → home, water → stream → wet.
+
+**Ledger, closing this line.**
+* Holds: three J-space blocks across depth (matches Gurnee et al.). The block frames don't close under rotation; inside the workspace the residual is small, stable, and lies in the planes of question/reasoning words, while concrete nouns stay still.
+* Retracted: the motor→sensory mirror and any link to cortical spiral chirality. The large first-run angles came from the pre-workspace band.
+* Failed: the fitted rotation H does not predict a closed loop's dynamics (the vocabulary loop here, the hidden-state loop in Sol's run).
+* Conceptual: "rotate to fit" (Murphy & Brostow) is a static change of coordinates. A spiral needs something that iterates it in time, and nothing in a frozen model iterates H. A cortical spiral wave is a physical wave in tissue (Ye et al.), and its link to the underlying axon anatomy is a correlation; the paper leaves causality open. They are different objects that share the word "rotation".
+* Kept: an exact all-layer J-lens (about 30 min on an RTX 3060, cached) and the holonomy / Wilson-loop measure, for reuse.
