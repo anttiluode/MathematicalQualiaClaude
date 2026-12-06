@@ -390,3 +390,11 @@ Prompted by Neon's audit: the first run's S band (layers 3–6) sits in the pre-
 * Failed: the fitted rotation H does not predict a closed loop's dynamics (the vocabulary loop here, the hidden-state loop in Sol's run).
 * Conceptual: "rotate to fit" (Murphy & Brostow) is a static change of coordinates. A spiral needs something that iterates it in time, and nothing in a frozen model iterates H. A cortical spiral wave is a physical wave in tissue. In the published version (Ye et al., *Science*, June 2026), cutting the circular circuitry in somatosensory cortex reduced rotating waves even in the untouched motor cortex (MOp 3.4 → 1.9, MOs 2.1 → 1.3 centres/s), so the anatomy causally shapes the waves. Large waves are recruited on correct visuomotor trials, but the task was not run on cut mice, so whether the waves cause success is still a correlation. The authors compare the waves to a clock or radar sweep supplying context, analogous to self-attention (Muller, Churchland & Sejnowski 2024). They are different objects that share the word "rotation".
 * Kept: an exact all-layer J-lens (about 30 min on an RTX 3060, cached) and the holonomy / Wilson-loop measure, for reuse.
+
+## Continued in MathematicalQualiaClaude2 (Dec 6 2026)
+
+This repo is closed as the ledger of Dec 5–6. The open question moves to **[anttiluode/MathematicalQualiaClaude2](https://github.com/anttiluode/MathematicalQualiaClaude2)**:
+
+> In the middle of a language model, do *things* hold still while *operations* move — and is that the model, or our lens?
+
+Its first experiment rebuilds the J-lens the way both papers do (WikiText-103 passages, split halves) for all three models, with the verdict pre-registered (P11). The swap bench moved there too; the Qwen3 swap run (P8–P10) was not run here.
