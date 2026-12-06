@@ -169,6 +169,32 @@ python holonomy.py --model HuggingFaceTB/SmolLM2-1.7B --bands 8-10,14-16,20-22 -
 python operations.py results_smol
 ```
 
+### Next line (Dec 6 2026): operation swaps. Is an operation a swappable workspace object, and does it transfer?
+
+Gurnee et al. (App. A.24.2, p. 101) show one case in Sonnet 4.5: on "(4+17)*2+7=", the model holds a fused `doubled` node in the J-space, and swapping its lens coordinates for `tripled` flips the answer to 70. They also find the first addition runs outside the J-space (swapping 17 or 4 does nothing). What neither paper tests: whether one operation direction **transfers across content** it was not found on, and which operations are workspace-resident.
+
+`swap.py` (Qwen3-1.7B, the cached J-lenses averaged: concrete + abstract contexts):
+
+* **Coordinate swap** (Gurnee Sec. 3.3, Fig. 4C): at each layer of a band, exchange the lens readings of word A and word B (`z_A = v_A·h`) with the minimum-norm edit, at every token position; nothing orthogonal to the two lens vectors changes (`tests/test_swap.py`). alpha = 2 is the double-strength swap.
+* **Two operations:** ×2 ↔ ×3 (`double`) and + ↔ − (`add`). **Three surfaces each:** symbolic `(a+b)*2+c=`, named `Double 7 is`, implicit `A duck has 2 legs. So 7 ducks have`.
+* **Pair selection on symbolic prompts only**, without looking at outcomes: the candidate word pair (double/triple, doubled/tripled, twice/thrice, …; plus/minus, add/subtract, sum/difference, …) whose lens vectors best separate the two operations at the primary band. The named and implicit surfaces are then pure transfer tests.
+* **Scored on numbers:** success = the patched greedy answer equals the counterfactual (21×3+7 = 70). Saying the word "triple" scores nothing; only a changed computation counts. Only items the unpatched model gets right are scored.
+* **Controls,** same procedure: a physical-verb pair (throw/carry) and a random-direction pair of matched norms.
+* Bands: **14–27 primary** (upper half, as in A.24.2), 10–24 and 8–14 exploratory; alpha 1 and 2.
+
+**Pre-registered (written before any run):**
+
+* **P8, reproduction.** `double`, symbolic, primary band, at alpha 1 or 2: success **≥ 20%** of baseline-correct items, and **≥ 3×** and **≥ 10 points** above the better control.
+* **P9, transfer (the new question).** Same pair, band and alpha as the P8 pass: success **≥ 15%** and ≥ 3× the better control on **both** the named and the implicit surfaces.
+* **P10, A.24's addition result.** `add` symbolic success is **lower** than `double` symbolic success, primary band, at both alphas.
+* **Reading a failure.** If P8 fails at every band and alpha, P9 is not interpreted. It would then mean "not found as a swappable lens object in a 1.7B model with this lens" — the lens is still averaged over 16 short sentences, not a broad corpus — not "operations are not in the workspace".
+
+```
+python tests/test_swap.py
+python swap.py
+```
+About 10–20 minutes on the RTX 3060 (all forward passes; the J-lens is cached). Writes `results_swap/swap_summary.txt`, `swap_trials.csv`, `swap_baseline.json`.
+
 ### The test (fixed before the run)
 
 The first word lists came out of the data. The plain explanations are grammar (function words vs nouns), frequency and unembedding size. `operations.py` tests fixed word categories ([`mq/lexicon.py`](mq/lexicon.py)) in contrasts that hold those explanations equal:
@@ -254,6 +280,7 @@ The angle is roughly quadratic at small stretch, as a Wigner rotation should be.
 | `holonomy.py` | The whole first experiment: J-lens → 4000 single-token words → bands S/W/M → H and G → planes, centre words, walks, controls, plots. |
 | `loop.py` | Closes the loop for real, with no token sampled: residual at layer l → layers l..L → softmax(/τ) → soft token `p·E` → layers 0..l-1 at the next position → residual at layer l. Runs it freely and measures the recurrent Jacobian inside H's top planes against random planes. |
 | `compare.py` | Trained model vs the same architecture with random weights, side by side. |
+| `swap.py`, `mq/swap.py` | Operation swap bench: J-lens coordinate swaps of operation words (×2↔×3, +↔−) over a band of layers, scored on the model's numeric answer, with transfer from symbolic to named and implicit prompts and verb/random controls. |
 | `tests/` | Math tests on planted data, the J-lens exactness test, and an end-to-end smoke run on a tiny random Qwen3. |
 
 ## Run it (Windows, RTX 3060 12 GB)
