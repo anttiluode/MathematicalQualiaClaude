@@ -1,0 +1,73 @@
+HOLONOMY OF THE S -> W -> M -> S LOOP   (OLMo-2-0425-1B, 4026 words, k=128)
+bands: {'S': [2, 3, 4], 'W': [6, 7, 8, 9, 10], 'M': [12, 13, 14, 15]}
+
+edges (held-out cosine after rotation, det, mean turn):
+  S->W: cos 0.903  det +1  turn 0.375 rad   | mirror forbidden: cos 0.9029, mirror gain +0.0000, better for 0% of held-out words
+  W->M: cos 0.863  det +1  turn 0.378 rad   | mirror forbidden: cos 0.8631, mirror gain +0.0000, better for 0% of held-out words
+  M->S: cos 0.723  det +1  turn 0.635 rad   | mirror forbidden: cos 0.7228, mirror gain +0.0000, better for 0% of held-out words
+  shuffled-null edge cos: -0.001
+
+H: Wilson loop tr(H)/k = 0.9631   (1 = loop closes; null -0.0003 +- 0.0083)
+   det +1   top angles/lap: 1.766, 0.910, 0.687, 0.455, 0.385, 0.323, 0.288, 0.264
+split-half: Wilson 0.9591 / 0.9537, top-plane overlap 0.417 (random 0.062), top-8 angle rel. diff 0.413
+
+G (stretch kept): stretch fraction 0.526
+  mode theta 0.930 rad/lap  rho 0.002  pitch -6.685
+  mode theta 0.255 rad/lap  rho 0.008  pitch -18.912
+  mode theta 0.122 rad/lap  rho 0.100  pitch -18.832
+  mode theta 0.083 rad/lap  rho 0.034  pitch -40.565
+  mode theta 0.049 rad/lap  rho 0.427  pitch -17.411
+  mode theta 0.041 rad/lap  rho 0.187  pitch -40.753
+  mode theta 0.040 rad/lap  rho 0.138  pitch -49.108
+  mode theta 0.022 rad/lap  rho 0.652  pitch -19.169
+
+rotation planes of H (largest angle first) and the words living in them:
+  theta 1.766: themselves, sheet, ours, treat, variety, attr, aut, emb, decl, sex, elect, highest
+  theta 0.910: alpha, mist, acceler, filter, tim, tit, tro, church, stroke, pul, pat, sheet
+  theta 0.687: hyp, closer, honest, hon, renew, elev, elif, skin, successfully, net, costs, specifically
+  theta 0.455: top, pitch, disappoint, aut, inspired, call, accommod, href, maintain, card, drive, couple
+  theta 0.385: alt, church, rule, tor, site, acceler, sustain, import, sites, room, daughter, confirmed
+  theta 0.323: ensure, counts, division, delivery, double, rank, among, lose, fabric, losing, standard, count
+
+CENTRE (most energy in the top planes): top, pitch, aut, href, successfully, card, disappoint, drive, home, maintain, elif, accommod, call, basic, open, rank, mine, full, notes, pol, sustain, inspired, same, weight, confirm
+STILL  (least energy in the top planes): trying, stuff, gives, quant, physical, feel, heart, delegate, being, params, component, amount, button, income, dimension, however, consumers, cer, taken, yesterday, gift, winning, hang, pretty, listed
+MOST TURNED by one lap: card(0.20), pol(0.20), aut(0.20), rank(0.19), sheet(0.19), church(0.19), pul(0.19), art(0.18), treat(0.18), confirm(0.18), third(0.18), top(0.18), successfully(0.18), acceler(0.18), attr(0.18), remote(0.18), alpha(0.18), call(0.18), themselves(0.18), pitch(0.17)
+
+walks, every 3rd lap. H: nearest OTHER word to the whole vector (cos to start);
+moving: nearest word by the part in the top planes only; G: with stretch (|y|).
+       dog H: dogs(1.00) > dogs(0.96) > dogs(0.85) > dogs(0.72) > dogs(0.60) > hair(0.52) > hair(0.47) > coffee(0.45) > eating(0.43)
+           moving: dog > seven > country > support > problems > addition > fee > orig > really
+           G: dogs > dogs > sad > sad > sweet > sweet > sweet > sexy > sexy   |y| 0.49 -> 0.09
+     water H: blue(1.00) > hot(0.94) > hot(0.80) > hot(0.66) > star(0.55) > trick(0.46) > trick(0.37) > chunk(0.31) > chunk(0.27)
+           moving: water > topics > key > gen > binding > solutions > cursor > hash > man
+           G: blue > rain > rain > rain > kick > kick > kick > kick > kick   |y| 0.46 -> 0.11
+     music H: song(1.00) > song(0.97) > song(0.90) > song(0.81) > song(0.71) > songs(0.63) > books(0.54) > brown(0.47) > meat(0.40)
+           moving: music > comp > winning > solve > canvas > proposal > sad > team > client
+           G: song > songs > songs > songs > songs > songs > boss > boss > boss   |y| 0.49 -> 0.11
+      king H: brother(1.00) > brother(0.96) > brother(0.85) > president(0.72) > president(0.59) > buff(0.49) > buff(0.41) > buff(0.36) > bright(0.34)
+           moving: king > wearing > criminal > exposure > young > gift > android > meaning > lang
+           G: brother > brother > town > town > boss > boss > boss > boss > boss   |y| 0.51 -> 0.10
+       red H: green(1.00) > green(0.95) > green(0.86) > squ(0.76) > squ(0.67) > squ(0.59) > squ(0.48) > tall(0.42) > bul(0.38)
+           moving: red > homes > suitable > away > posted > sent > caused > weap > addresses
+           G: green > squ > dro > dro > dro > dro > dro > dro > dro   |y| 0.38 -> 0.07
+       run H: runs(1.00) > runs(0.93) > runs(0.76) > going(0.55) > getting(0.37) > getting(0.26) > getting(0.21) > thanks(0.20) > straight(0.22)
+           moving: run > hold > accounts > too > eff > described > vehicle > missing > unf
+           G: runs > get > get > get > big > big > big > big > big   |y| 0.44 -> 0.06
+     river H: water(1.00) > water(0.95) > island(0.82) > south(0.69) > island(0.59) > island(0.50) > island(0.42) > beach(0.34) > beach(0.29)
+           moving: river > variables > stay > stood > prohib > sufficient > century > construction > throw
+           G: water > farm > farm > farm > farm > shipping > shipping > shipping > crusher   |y| 0.42 -> 0.10
+     bread H: butter(1.00) > butter(0.97) > meat(0.90) > meat(0.82) > brown(0.73) > brown(0.65) > brown(0.58) > beer(0.52) > bike(0.48)
+           moving: bread > sql > whole > playing > practices > arrested > previous > spent > animal
+           G: butter > butter > butter > butter > butter > butter > butter > boss > boss   |y| 0.55 -> 0.17
+      star H: stars(1.00) > stars(0.94) > stars(0.81) > stars(0.68) > rock(0.56) > tiny(0.45) > tiny(0.36) > tiny(0.30) > tiny(0.29)
+           moving: star > configure > texture > deb > were > flight > numerous > atmos > dictionary
+           G: stars > stars > stars > baby > baby > baby > baby > baby > baby   |y| 0.45 -> 0.10
+    doctor H: hospital(1.00) > sick(0.97) > sick(0.91) > sick(0.83) > sick(0.74) > baby(0.67) > buttons(0.60) > buttons(0.55) > buttons(0.51)
+           moving: doctor > lock > chief > chart > calc > instrument > plt > appear > teaching
+           G: hospital > sick > sick > sick > sick > boss > boss > boss > boss   |y| 0.62 -> 0.14
+    garden H: homes(1.00) > homes(0.96) > warm(0.85) > warm(0.73) > warm(0.62) > paint(0.55) > chunk(0.50) > bike(0.47) > bike(0.45)
+           moving: garden > positive > thus > intelligence > damage > excess > label > become > fighting
+           G: homes > homes > homes > homes > boss > boss > boss > boss > boss   |y| 0.58 -> 0.14
+     train H: training(1.00) > training(0.94) > training(0.82) > training(0.71) > training(0.62) > training(0.54) > training(0.45) > training(0.38) > training(0.34)
+           moving: train > patients > payload > suff > cycle > application > hang > season > hair
+           G: training > training > flash > videos > bike > bike > bike > bike > bike   |y| 0.42 -> 0.09
