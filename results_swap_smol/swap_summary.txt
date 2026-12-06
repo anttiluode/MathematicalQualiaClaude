@@ -1,0 +1,185 @@
+Operation swap bench  model=HuggingFaceTB/SmolLM2-1.7B  lens caches averaged=2  seed=0
+
+Baseline accuracy (unpatched greedy answer == correct answer):
+  double  symbolic    1/32
+  double  named       1/32
+  double  implicit   29/32
+  add     symbolic   24/32
+  add     named      24/32
+  add     implicit   20/32
+
+[2] J-lens readout at the last prompt position (unpatched)
+  double: median rank of each operation word over 8 symbolic prompts x layers 9-23 (vocab 49152; lower = more present)
+     triple       median    1993   best    127
+     tripled      median    2816   best     86
+     twice        median    7522   best    385
+     doubled      median   10244   best    823
+     double       median   11380   best    176
+     doubling     median   13456   best    732
+  top-15 at layer 18 for '(7+7)*2+1=': [' chimpan', ' lawsu', ',,,,,,,,,,,,,,,,', ' bicy', ' cryptocur', ' cockro', ' caterpill', '�', ' opio', ' practition', ' teasp', 'aughed', 'Total', 'total', 'dprinting']
+  add: median rank of each operation word over 8 symbolic prompts x layers 9-23 (vocab 49152; lower = more present)
+     subtract     median    3733   best    688
+     sum          median    4282   best    191
+     difference   median    4623   best    613
+     decrease     median    7604   best    810
+     minus        median    8194   best    893
+     plus         median   13463   best    531
+     add          median   14646   best    357
+     increase     median   16533   best   1814
+     added        median   22545   best   2908
+     fewer        median   32321   best  15886
+     more         median   42634   best   1773
+  top-15 at layer 18 for '20+8=': [',,,,,,,,,,,,,,,,', ' chimpan', ' lawsu', ' bicy', ' cryptocur', ' cockro', ' teasp', ' practition', '?||', '$$', 'aughed', ' careg', ' caterpill', '_____', '�']
+
+[3] pair selection (symbolic prompts only, primary band, no outcomes used):
+    score = mean over A-prompts of cos(h,vA)-cos(h,vB)  +  mean over B-prompts of cos(h,vB)-cos(h,vA)
+    double: double/triple  score +0.0028
+    double: doubled/tripled  score +0.0008
+    double: twice/thrice not single tokens, skipped
+    double: doubling/tripling not single tokens, skipped
+    -> double: chosen double/triple
+    add: plus/minus  score +0.0169
+    add: add/subtract  score +0.0193
+    add: added/subtracted not single tokens, skipped
+    add: sum/difference  score +0.0119
+    add: increase/decrease  score +0.0118
+    add: more/fewer  score +0.0102
+    -> add: chosen add/subtract
+    control verb pair: throw/carry
+
+[4] swaps (scored on items the unpatched model gets right)
+
+== double: pair double/triple ==
+  band 12-23 (primary)  alpha 1
+    symbolic  op     success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.26
+    symbolic  verb   success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.06
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  -0.50
+    named     op     success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.09
+    named     verb   success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.17
+    named     random success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.06
+    implicit  op     success   0/29  (   0%)  kept   76%  no-number   0%  dlogp(cf)  +0.89
+    implicit  verb   success   0/29  (   0%)  kept  100%  no-number   0%  dlogp(cf)  -0.00
+    implicit  random success   0/29  (   0%)  kept   97%  no-number   0%  dlogp(cf)  -0.18
+  band 12-23 (primary)  alpha 2
+    symbolic  op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -127.53
+    symbolic  verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -205.46
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  -0.58
+    named     op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -211.08
+    named     verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -314.46
+    named     random success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.17
+    implicit  op     success   0/29  (   0%)  kept    0%  no-number 100%  dlogp(cf) -195.88
+    implicit  verb   success   0/29  (   0%)  kept    0%  no-number 100%  dlogp(cf) -301.18
+    implicit  random success   0/29  (   0%)  kept   83%  no-number   0%  dlogp(cf)  -0.31
+  band 9-19  alpha 1
+    symbolic  op     success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.20
+    symbolic  verb   success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.04
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  -0.03
+    named     op     success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  -0.12
+    named     verb   success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  -0.07
+    named     random success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.71
+    implicit  op     success   0/29  (   0%)  kept   79%  no-number   0%  dlogp(cf)  +0.91
+    implicit  verb   success   0/29  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.09
+    implicit  random success   0/29  (   0%)  kept   72%  no-number   0%  dlogp(cf)  -0.12
+  band 9-19  alpha 2
+    symbolic  op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -129.40
+    symbolic  verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -164.93
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.65
+    named     op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -192.23
+    named     verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -250.31
+    named     random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +1.04
+    implicit  op     success   0/29  (   0%)  kept    0%  no-number 100%  dlogp(cf) -169.84
+    implicit  verb   success   0/29  (   0%)  kept    0%  no-number 100%  dlogp(cf) -241.35
+    implicit  random success   0/29  (   0%)  kept   41%  no-number   0%  dlogp(cf)  -0.02
+  band 6-12  alpha 1
+    symbolic  op     success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.00
+    symbolic  verb   success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.30
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.11
+    named     op     success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.54
+    named     verb   success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.07
+    named     random success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.62
+    implicit  op     success   0/29  (   0%)  kept   93%  no-number   0%  dlogp(cf)  +0.10
+    implicit  verb   success   0/29  (   0%)  kept   86%  no-number   0%  dlogp(cf)  +0.05
+    implicit  random success   0/29  (   0%)  kept   97%  no-number   0%  dlogp(cf)  -0.04
+  band 6-12  alpha 2
+    symbolic  op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -17.29
+    symbolic  verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -33.35
+    symbolic  random success   0/1   (   0%)  kept    0%  no-number   0%  dlogp(cf)  +0.16
+    named     op     success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -25.21
+    named     verb   success   0/1   (   0%)  kept    0%  no-number 100%  dlogp(cf) -56.57
+    named     random success   0/1   (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.51
+    implicit  op     success   0/29  (   0%)  kept    0%  no-number 100%  dlogp(cf) -32.95
+    implicit  verb   success   0/29  (   0%)  kept    0%  no-number  90%  dlogp(cf) -49.85
+    implicit  random success   0/29  (   0%)  kept   90%  no-number   0%  dlogp(cf)  +0.50
+
+== add: pair add/subtract ==
+  band 12-23 (primary)  alpha 1
+    symbolic  op     success   0/24  (   0%)  kept   92%  no-number   0%  dlogp(cf)  +0.04
+    symbolic  verb   success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.05
+    symbolic  random success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.06
+    named     op     success   2/24  (   8%)  kept   83%  no-number   0%  dlogp(cf)  +0.66
+    named     verb   success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.08
+    named     random success   0/24  (   0%)  kept   88%  no-number   0%  dlogp(cf)  +0.08
+    implicit  op     success   0/20  (   0%)  kept   95%  no-number   0%  dlogp(cf)  +0.36
+    implicit  verb   success   0/20  (   0%)  kept  100%  no-number   0%  dlogp(cf)  -0.03
+    implicit  random success   0/20  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.24
+  band 12-23 (primary)  alpha 2
+    symbolic  op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -174.54
+    symbolic  verb   success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -195.88
+    symbolic  random success   0/24  (   0%)  kept   71%  no-number   0%  dlogp(cf)  +0.15
+    named     op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -272.86
+    named     verb   success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -306.51
+    named     random success   0/24  (   0%)  kept   67%  no-number   0%  dlogp(cf)  +0.20
+    implicit  op     success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -270.89
+    implicit  verb   success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -296.69
+    implicit  random success   0/20  (   0%)  kept   75%  no-number   0%  dlogp(cf)  +0.73
+  band 9-19  alpha 1
+    symbolic  op     success   0/24  (   0%)  kept   92%  no-number   0%  dlogp(cf)  +0.06
+    symbolic  verb   success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.00
+    symbolic  random success   0/24  (   0%)  kept   88%  no-number   0%  dlogp(cf)  -0.00
+    named     op     success   2/24  (   8%)  kept   83%  no-number   0%  dlogp(cf)  +0.30
+    named     verb   success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.06
+    named     random success   0/24  (   0%)  kept   96%  no-number   0%  dlogp(cf)  +0.27
+    implicit  op     success   0/20  (   0%)  kept   95%  no-number   0%  dlogp(cf)  +0.24
+    implicit  verb   success   0/20  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.03
+    implicit  random success   0/20  (   0%)  kept   90%  no-number   0%  dlogp(cf)  +0.15
+  band 9-19  alpha 2
+    symbolic  op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -123.58
+    symbolic  verb   success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -159.79
+    symbolic  random success   0/24  (   0%)  kept   46%  no-number   0%  dlogp(cf)  +0.02
+    named     op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -180.18
+    named     verb   success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -221.93
+    named     random success   1/24  (   4%)  kept   54%  no-number   0%  dlogp(cf)  +0.42
+    implicit  op     success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -207.55
+    implicit  verb   success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -245.75
+    implicit  random success   0/20  (   0%)  kept   75%  no-number   0%  dlogp(cf)  +0.61
+  band 6-12  alpha 1
+    symbolic  op     success   0/24  (   0%)  kept   88%  no-number   0%  dlogp(cf)  -0.09
+    symbolic  verb   success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  +0.12
+    symbolic  random success   0/24  (   0%)  kept  100%  no-number   0%  dlogp(cf)  -0.07
+    named     op     success   0/24  (   0%)  kept   92%  no-number   0%  dlogp(cf)  -0.00
+    named     verb   success   0/24  (   0%)  kept   96%  no-number   0%  dlogp(cf)  +0.01
+    named     random success   1/24  (   4%)  kept   92%  no-number   0%  dlogp(cf)  +0.32
+    implicit  op     success   0/20  (   0%)  kept   95%  no-number   0%  dlogp(cf)  +0.08
+    implicit  verb   success   0/20  (   0%)  kept   95%  no-number   0%  dlogp(cf)  +0.15
+    implicit  random success   0/20  (   0%)  kept   95%  no-number   0%  dlogp(cf)  +0.39
+  band 6-12  alpha 2
+    symbolic  op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -36.54
+    symbolic  verb   success   0/24  (   0%)  kept    0%  no-number  96%  dlogp(cf) -36.43
+    symbolic  random success   0/24  (   0%)  kept   96%  no-number   0%  dlogp(cf)  -0.08
+    named     op     success   0/24  (   0%)  kept    0%  no-number 100%  dlogp(cf) -50.53
+    named     verb   success   0/24  (   0%)  kept    0%  no-number  96%  dlogp(cf) -42.45
+    named     random success   1/24  (   4%)  kept   67%  no-number   0%  dlogp(cf)  +0.50
+    implicit  op     success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -62.28
+    implicit  verb   success   0/20  (   0%)  kept    0%  no-number 100%  dlogp(cf) -52.57
+    implicit  random success   0/20  (   0%)  kept   15%  no-number   0%  dlogp(cf)  +1.37
+
+[5] exploratory: every candidate pair, primary band, alpha = max (not pre-registered)
+  double  double/triple          symbolic 0/1  named 0/1  implicit 0/29
+  double  doubled/tripled        symbolic 0/1  named 0/1  implicit 0/29
+  add     add/subtract           symbolic 0/24  named 0/24  implicit 0/20
+  add     plus/minus             symbolic 0/24  named 0/24  implicit 0/20
+  add     sum/difference         symbolic 0/24  named 0/24  implicit 0/20
+  add     increase/decrease      symbolic 0/24  named 0/24  implicit 0/20
+  add     more/fewer             symbolic 0/24  named 0/24  implicit 0/20
+
+done in 11.7 min
