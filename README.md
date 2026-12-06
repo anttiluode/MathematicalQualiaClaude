@@ -2,7 +2,7 @@
 
 ## Things stay put in the middle.
 
-*In the middle layers of three model families, the J-lens frame holds still for concrete things and turns for mental words; in Qwen this also survives swapping the lens's contexts for unrelated abstract ones. What moves near the output depends on the context.*
+*In the middle layers of three model families, the J-lens frame holds still for concrete nouns and turns for mental nouns when the lens listens to concrete scenes. Swapping to abstract contexts (law, logic, maths), it survives in Qwen3 and SmolLM2 and fails in OLMo-2 (P7). What moves near the output depends on the context. Not shown to be causal.*
 
 Inside the workspace band of Qwen3-1.7B (the middle layers where, per Gurnee et al., the J-lens reads what the model could say), we measured how each word's J-lens direction changes from the early workspace (layers 10–12) to the middle (17–19) to the late workspace (24–26). After removing the one rotation that best explains every word's change, a small residual turn is left. It is not spread evenly:
 
@@ -136,11 +136,33 @@ Qwen3-1.7B, J-lens averaged over the abstract set (law, logic, mathematics, ethi
 * Early layers also depend on context: with abstract contexts, concrete nouns turn more early (0.29).
 * Question words and modals still flip late in both context sets (late 0.38 / 0.28 with abstract contexts), so their late flip does not come from the contexts.
 
-**Standing claim after P1–P6:** in the middle of the model (~35–60% depth), the J-lens frame holds still for concrete things and turns for mental (and abstract-mental) words. This holds in three model families (Qwen3, SmolLM2, OLMo-2; random weights flat) and under two unrelated context sets (Qwen). Mental verbs vs physical verbs shows the same mid-depth hump, but it is strong only in Qwen and failed its blind test in OLMo-2. Not shown to be causal.
+### P7 (Dec 6 2026): the context swap in the other two families. SmolLM2 passes, OLMo-2 FAILS
 
-**Current claim:** in Qwen3-1.7B, inside the workspace bands, operations turn and things stay put (pre-registered, passed). Across two model families, only "things stay put" is shown.
+**Pre-registered in the chat before the run (Dec 6, 07:54):** with abstract contexts, mental vs concrete nouns, median AUC over loops starting at 0.35–0.60 depth, stays **> 0.62** in both SmolLM2 and OLMo-2; if either falls **below 0.55**, the claim shrinks.
 
-**Next.** (1) The sweeps above. (2) A third model family if the sweeps disagree. (2) The causal test: push along an operation direction (with a physical-verb direction as the control) in the early workspace and check whether the model's *computation* changes on arithmetic or multi-hop prompts, not only its next word.
+![contexts, three families](depth_profile_contexts3.png)
+
+| mental vs concrete nouns, median AUC, loops starting at 0.35–0.60 | concrete contexts | abstract contexts | verdict |
+|---|---|---|---|
+| Qwen3-1.7B (P6) | 0.67 | 0.64 | pass |
+| SmolLM2-1.7B | 0.85 | **0.66** | **pass** |
+| OLMo-2-1B | 0.65 | **0.48** | **FAIL** (below 0.55) |
+| Qwen random weights | 0.50 | | flat |
+
+**P7 fails as written** (it required both). Scored honestly:
+
+* **SmolLM2 passes.** The middle survives the context swap, and the late reversal disappears with abstract contexts (0.17 → 0.61), as in Qwen.
+* **OLMo-2 fails.** With abstract contexts the window median is 0.48: no "things stay put". Frequency/norm-adjusted, most of OLMo's middle goes negative (−0.30 … −0.29 at 0.38–0.44 depth). On OLMo's single whole-depth loop, the contrast is 0.49 (adjusted −0.04 SD).
+* **A residue, flagged as post hoc:** in OLMo one loop start, at 0.56 depth, stays positive under both context sets (0.78 → 0.67, adjusted +0.80 → +0.55). One depth point in a 16-layer model chosen after looking is not evidence, and is not claimed.
+* **The verb and question-word contrasts do not survive the context swap** in SmolLM2 (0.48, 0.41) or OLMo-2 (0.50, 0.30).
+* **The early layers flip with abstract contexts in all three families:** concrete nouns turn *more* below ~30% depth (Qwen 0.34, SmolLM2 0.32, OLMo-2 0.38).
+
+| other contrasts, abstract contexts, 0.35–0.60 | Qwen3 | SmolLM2 | OLMo-2 |
+|---|---|---|---|
+| mental vs physical verbs | 0.60 | 0.48 | 0.50 |
+| question words vs plain function words | 0.72 | 0.41 | 0.30 |
+
+**Standing claim after P1–P7:** in the middle of the model (~35–60% depth), the J-lens frame holds still for concrete nouns and turns for mental nouns **when the lens is averaged over concrete-scene contexts** (three families, random weights flat). With abstract contexts it holds in two of three families (Qwen3, SmolLM2) and fails in OLMo-2. So the effect is not a property of the model alone: the J-lens is an average over contexts, and which contexts it averages over is part of the measurement. The verb and question-word contrasts are Qwen-only. Not shown to be causal.
 
 ```
 python holonomy.py --model HuggingFaceTB/SmolLM2-1.7B --bands 8-10,14-16,20-22 --out results_smol
