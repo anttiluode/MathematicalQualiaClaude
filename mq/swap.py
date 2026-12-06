@@ -39,9 +39,10 @@ def apply_swap(h, V, Ginv, alpha=1.0):
 
 
 @contextmanager
-def patched(model, ops, alpha=1.0):
+def patched(model, ops, alpha=1.0, stats=None):
     """ops: dict layer l (>= 1) -> (V, Ginv) on the model's device.
-    Inside the context every forward pass has the swap applied at h_l, all positions."""
+    Inside the context every forward pass has the swap applied at h_l, all positions.
+    stats: optional list; each patched call appends mean ||h' - h|| / ||h|| (edit size)."""
     _, layers, _, _, _ = parts(model)
     hooks = []
     for l, (V, Ginv) in ops.items():
@@ -49,7 +50,12 @@ def patched(model, ops, alpha=1.0):
             continue
 
         def hook(m, i, o, V=V, Ginv=Ginv):
-            return replace_out(o, apply_swap(out_tensor(o), V, Ginv, alpha))
+            h = out_tensor(o)
+            h2 = apply_swap(h, V, Ginv, alpha)
+            if stats is not None:
+                stats.append(float(((h2.float() - h.float()).norm(dim=-1)
+                                    / (h.float().norm(dim=-1) + 1e-6)).mean()))
+            return replace_out(o, h2)
         hooks.append(layers[l - 1].register_forward_hook(hook))
     try:
         yield

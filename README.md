@@ -195,6 +195,22 @@ python swap.py
 ```
 About 10–20 minutes on the RTX 3060 (all forward passes; the J-lens is cached). Writes `results_swap/swap_summary.txt`, `swap_trials.csv`, `swap_baseline.json`.
 
+### Swap bench, first run: SmolLM2-1.7B (Stage 2, the native control) is a null, and the run exposed two flaws in my bench
+
+`results_swap_smol/`. Scored as written, **nothing passes**:
+
+* **SmolLM2 cannot do most of the doubling arithmetic** unpatched: symbolic `(a+b)*2+c=` 1/32, named `Double 7 is` 1/32 (it continues "a 7-…"), implicit 29/32. So P8 is untestable in SmolLM2; only the implicit surface can be scored.
+* **alpha = 1:** no flips for ×2↔×3. The swap does push probability toward the counterfactual on the implicit surface (median Δlog p +0.9 against −0.0 and −0.2 for the controls), and in about a quarter of items the model starts writing the expression instead ("3 x", "16 x"), but it never lands on the ×3 answer. For + ↔ −, 2/24 named items flip exactly as predicted ("50 minus 3 equals" → 53, "60 minus 3 equals" → 63; controls 0/24). That is a small, specific signal, not a pass.
+* **alpha = 2 destroys every answer for the operation pair and the verb pair alike** (100% no number, Δlog p ≈ −200) and not for the random pair.
+* **The raw J-lens readout is the same junk for every prompt** (" chimpan", " lawsu", ",,,,…" at layer 18 for both "(7+7)*2+1=" and "20+8="). The operation words rank in the thousands.
+
+**What the two flaws are, and the fixes (made after this SmolLM2 run, before seeing any Qwen result):**
+
+1. **The random control was not matched.** A swap's edit size depends on the 2×2 Gram matrix of the pair. Word-pair lens vectors are nearly parallel (they share a large common component), so exchanging them needs an enormous edit; my random pair was near-orthogonal and needed a small one. The alpha = 2 comparison was therefore meaningless. Now the random pair has **exactly the same norms and angle** as the word pair, and every row reports the **edit size** `|Δh|/|h|`, so a "success" that comes from wrecking the state is visible.
+2. **Lens vectors are now centred** on the vocabulary-mean readout vector (Murphy & Brostow centre theirs), which removes the shared component that makes word pairs nearly parallel. `--no_center` restores the old behaviour. The readout section now also shows **centred** ranks (the state minus its mean over all prompts), to see what is prompt-specific under the junk.
+
+The pre-registered P8–P10 thresholds are unchanged.
+
 ### The test (fixed before the run)
 
 The first word lists came out of the data. The plain explanations are grammar (function words vs nouns), frequency and unembedding size. `operations.py` tests fixed word categories ([`mq/lexicon.py`](mq/lexicon.py)) in contrasts that hold those explanations equal:

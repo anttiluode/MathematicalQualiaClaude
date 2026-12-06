@@ -152,12 +152,19 @@ def pair_ops(J, U_pair, band, dev):
 
 
 def random_ops(J, U_pair, band, dev, seed):
+    """Random pair with the SAME Gram matrix as the word pair (same norms and the same
+    angle between them), so the swap is exactly as well or badly conditioned and the
+    edit has the same scale; only the directions are random.  (Fixed Dec 6 after the
+    SmolLM2 run: an unmatched random pair is near-orthogonal and needs a much smaller
+    edit, which made alpha = 2 controls meaningless.)"""
     g = torch.Generator().manual_seed(seed)
     ops = {}
     for l in band:
         V = U_pair @ J[l]
-        R = torch.randn(2, V.shape[1], generator=g)
-        R = R / R.norm(dim=1, keepdim=True) * V.norm(dim=1, keepdim=True)
+        G = V @ V.T                                     # 2 x 2 Gram of the word pair
+        Lc = torch.linalg.cholesky(G + 1e-9 * torch.eye(2) * G.trace())
+        Q, _ = torch.linalg.qr(torch.randn(V.shape[1], 2, generator=g))
+        R = (Q @ Lc.T).T                                # rows: same norms, same angle
         R = R.to(dev)
         ops[l] = swap_op(R[0], R[1])
     return ops
@@ -182,6 +189,10 @@ def main():
     ap.add_argument("--n", type=int, default=16, help="items per family per side")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default="results_swap")
+    ap.add_argument("--no_center", action="store_true",
+                    help="use raw lens vectors; default subtracts the vocabulary-mean readout vector "
+                         "(Murphy & Brostow centre theirs), which removes the shared component that "
+                         "makes word pairs nearly parallel and the swap edit huge")
     ap.add_argument("--smoke", action="store_true", help="tiny random model, no download (pipeline test)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -200,11 +211,17 @@ def main():
         J, n_lens = load_J(a.jlens.split(","))
     dev = next(model.parameters()).device
     L = J.shape[0]
+    _, _, _, fnorm, fhead = parts(model)
+    ubar = (fhead.weight.float().mean(0) * fnorm.weight.float()).cpu()
+
+    def rv(ids):
+        U = readout_vectors(model, ids)
+        return U if a.no_center else U - ubar[None]
     bands = parse_bands(a.bands, L)
     alphas = [float(x) for x in a.alphas.split(",")]
     primary = bands[0]
     print(f"  L={L}, bands={[f'{b[0]}-{b[-1]}' for b in bands]} (primary {primary[0]}-{primary[-1]}), "
-          f"alphas={alphas}, lens averaged over {n_lens} cache(s)")
+          f"alphas={alphas}, lens averaged over {n_lens} cache(s), centred={not a.no_center}")
 
     # ---- items and baseline
     items = []
@@ -225,7 +242,7 @@ def main():
         lines.append(s)
 
     say(f"Operation swap bench  model={a.model if not a.smoke else 'tiny-random'}  "
-        f"lens caches averaged={n_lens}  seed={a.seed}")
+        f"lens caches averaged={n_lens}  centred lens vectors={not a.no_center}  seed={a.seed}")
     say("")
     say("Baseline accuracy (unpatched greedy answer == correct answer):")
     for op in OPS:
@@ -236,32 +253,43 @@ def main():
     # ---- 2. readout: does the operation word appear in the lens?
     say("")
     say("[2] J-lens readout at the last prompt position (unpatched)")
-    readout_layers = sorted(set(primary + bands[1]))
+    readout_layers = sorted(set(primary + (bands[1] if len(bands) > 1 else [])))
+    # mean state over ALL items (both operations, all surfaces): subtracting it removes the
+    # prompt-independent part (in SmolLM2 the raw readout showed the same junk tokens for every
+    # prompt), so the centred ranks show what is specific to each prompt.
+    hmean = {l: 0 for l in readout_layers}
+    for it in items:
+        hs = hidden_at_last(model, tok, it["prompt"], readout_layers)
+        for l in readout_layers:
+            hmean[l] = hmean[l] + hs[l] / len(items)
     for op in OPS:
         words = [w for p in OPS[op]["pairs"] for w in p]
         tids = {w: single_token(tok, w) for w in words}
         tids = {w: t for w, t in tids.items() if t is not None}
-        ex = [it for it in items if it["op"] == op and it["family"] == "symbolic"][:8]
-        best = {w: [] for w in tids}
-        top_example = None
+        sym = [it for it in items if it["op"] == op and it["family"] == "symbolic"]
+        ex = [it for it in sym if it["side"] == "A"][:4] + [it for it in sym if it["side"] == "B"][:4]
+        ranks = {kind: {w: {"A": [], "B": []} for w in tids} for kind in ("raw", "centred")}
+        tops = []
         for j, it in enumerate(ex):
             hs = hidden_at_last(model, tok, it["prompt"], readout_layers)
             for l in readout_layers:
-                logits = lens_readout(model, J[l], hs[l])
-                order = torch.argsort(logits, descending=True)
-                rank = torch.empty_like(order)
-                rank[order] = torch.arange(len(order), device=order.device)
-                for w, t in tids.items():
-                    best[w].append(int(rank[t]))
-                if j == 0 and l == primary[len(primary) // 2]:
-                    top_example = (it["prompt"], l, [tok.decode([int(i)]) for i in order[:15]])
-        say(f"  {op}: median rank of each operation word over {len(ex)} symbolic prompts x layers "
-            f"{readout_layers[0]}-{readout_layers[-1]} (vocab {len(tok)}; lower = more present)")
-        for w in sorted(best, key=lambda w: sorted(best[w])[len(best[w]) // 2]):
-            r = sorted(best[w])
-            say(f"     {w:12s} median {r[len(r)//2]:7d}   best {r[0]:6d}")
-        if top_example:
-            say(f"  top-15 at layer {top_example[1]} for {top_example[0]!r}: {top_example[2]}")
+                for kind, h in (("raw", hs[l]), ("centred", hs[l] - hmean[l])):
+                    logits = lens_readout(model, J[l], h)
+                    order = torch.argsort(logits, descending=True)
+                    rank = torch.empty_like(order)
+                    rank[order] = torch.arange(len(order), device=order.device)
+                    for w, t in tids.items():
+                        ranks[kind][w][it["side"]].append(int(rank[t]))
+                    if l == primary[len(primary) // 2] and it in (ex[0], ex[-1]):
+                        tops.append((kind, it["prompt"], l, [tok.decode([int(i)]) for i in order[:12]]))
+        say(f"  {op}: median rank of each operation word, {len(ex)} symbolic prompts (A = first operation "
+            f"present, B = second) x layers {readout_layers[0]}-{readout_layers[-1]}; vocab {len(tok)}; lower = more present")
+        med = lambda r: sorted(r)[len(r) // 2] if r else -1
+        for w in sorted(tids, key=lambda w: med(ranks["centred"][w]["A"] + ranks["centred"][w]["B"])):
+            say(f"     {w:12s} raw A {med(ranks['raw'][w]['A']):7d}  B {med(ranks['raw'][w]['B']):7d}   "
+                f"centred A {med(ranks['centred'][w]['A']):7d}  B {med(ranks['centred'][w]['B']):7d}")
+        for kind, pr, l, top in tops:
+            say(f"  {kind:7s} top-12 at layer {l} for {pr!r}: {top}")
 
     # ---- 3. selection on symbolic prompts only
     say("")
@@ -277,7 +305,7 @@ def main():
             if ta is None or tb is None:
                 say(f"    {op}: {wa}/{wb} not single tokens, skipped")
                 continue
-            U = readout_vectors(model, [ta, tb])
+            U = rv([ta, tb])
             s = {"A": [], "B": []}
             for side, hs in hcache:
                 for l in primary:
@@ -308,10 +336,10 @@ def main():
         if op not in chosen:
             continue
         wa, wb, ta, tb = chosen[op]
-        conds.append((op, "op", f"{wa}/{wb}", readout_vectors(model, [ta, tb])))
+        conds.append((op, "op", f"{wa}/{wb}", rv([ta, tb])))
         if ctrl:
-            conds.append((op, "verb", f"{ctrl[0]}/{ctrl[1]}", readout_vectors(model, [ctrl[2], ctrl[3]])))
-        conds.append((op, "random", "random", readout_vectors(model, [ta, tb])))
+            conds.append((op, "verb", f"{ctrl[0]}/{ctrl[1]}", rv([ctrl[2], ctrl[3]])))
+        conds.append((op, "random", "random", rv([ta, tb])))
     for bi, band in enumerate(bands):
         for alpha in alphas:
             for op, cond, label, U in conds:
@@ -320,7 +348,8 @@ def main():
                 for it in items:
                     if it["op"] != op or not (it["ok"] or a.smoke):
                         continue
-                    with patched(model, ops, alpha):
+                    st = []
+                    with patched(model, ops, alpha, st):
                         txt = greedy(model, tok, it["prompt"])
                         lp_cf = answer_logprob(model, tok, it["prompt"], it["prefix"], it["cf"])
                         lp_o = answer_logprob(model, tok, it["prompt"], it["prefix"], it["o"])
@@ -330,7 +359,8 @@ def main():
                                      o=it["o"], cf=it["cf"], answer=ans, text=txt.strip(),
                                      success=int(ans == it["cf"]), kept=int(ans == it["o"]),
                                      no_number=int(ans is None),
-                                     dlp_cf=lp_cf - it["lp_cf_clean"], dlp_o=lp_o - it["lp_o_clean"]))
+                                     dlp_cf=lp_cf - it["lp_cf_clean"], dlp_o=lp_o - it["lp_o_clean"],
+                                     edit=sum(st) / max(len(st), 1)))
             print(f"  band {band[0]}-{band[-1]} alpha {alpha} done  ({(time.time()-t0)/60:.1f} min)")
 
     def agg(sel):
@@ -340,8 +370,10 @@ def main():
         s = sum(r["success"] for r in sel)
         k = sum(r["kept"] for r in sel)
         nn = sum(r["no_number"] for r in sel)
-        dcf = sum(r["dlp_cf"] for r in sel) / n
-        return f"success {s:3d}/{n:<3d} ({100*s/n:4.0f}%)  kept {100*k/n:4.0f}%  no-number {100*nn/n:3.0f}%  dlogp(cf) {dcf:+6.2f}"
+        dcf = sorted(r["dlp_cf"] for r in sel)[n // 2]
+        ed = sum(r["edit"] for r in sel) / n
+        return (f"success {s:3d}/{n:<3d} ({100*s/n:4.0f}%)  kept {100*k/n:4.0f}%  no-number {100*nn/n:3.0f}%  "
+                f"median dlogp(cf) {dcf:+6.2f}  edit |dh|/|h| {ed:5.2f}")
 
     for op in OPS:
         if op not in chosen:
@@ -365,7 +397,7 @@ def main():
     amax = max(alphas)
     for op in OPS:
         for wa, wb, ta, tb in chosen.get(op + "_all", []):
-            ops = pair_ops(J, readout_vectors(model, [ta, tb]), primary, dev)
+            ops = pair_ops(J, rv([ta, tb]), primary, dev)
             res = {}
             for it in items:
                 if it["op"] != op or not (it["ok"] or a.smoke):
